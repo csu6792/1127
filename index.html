@@ -462,7 +462,63 @@
     .card-print .hint{font-size:9pt!important;margin-top:1mm!important}
   }
 
+
+  /* ===== 遊戲風 HUD ===== */
+  .hud{align-items:center;gap:10px}
+  .hud-q{display:inline-flex;align-items:baseline;gap:6px;padding:6px 18px 6px 8px;border-radius:16px;background:linear-gradient(180deg,#ffe98a,#f5a300);color:#3a1a00;box-shadow:0 5px 0 rgba(0,0,0,.28);font-weight:900;transform:skewX(-6deg)}
+  .hud-q i{font-style:normal;align-self:center;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#46178f;color:#ffe066;font-size:17px;transform:skewX(6deg)}
+  .hud-q b{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+  .hud-q em{font-style:normal;font-size:17px;opacity:.7}
+  .hud-q.bump{animation:hudbump .5s}
+  @keyframes hudbump{40%{transform:skewX(-6deg) scale(1.18)}}
+  .hud-state{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;background:rgba(0,0,0,.4);border:2px solid var(--line);font-weight:900;font-size:16px;letter-spacing:.14em}
+  .hud-state::before{content:"";width:12px;height:12px;border-radius:50%;background:#9aa0b4}
+  .hud-state[data-phase="question"]{border-color:#ff5a7a;color:#ffd1da}
+  .hud-state[data-phase="question"]::before{background:#ff3355;animation:hudping 1s infinite}
+  .hud-state[data-phase="scan"]::before,.hud-state[data-phase="result"]::before{background:#3dff7a;animation:hudping 1.4s infinite}
+  @keyframes hudping{0%{box-shadow:0 0 0 0 rgba(255,51,85,.8)}100%{box-shadow:0 0 0 12px rgba(255,51,85,0)}}
+  .hud-count{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:16px;background:rgba(0,0,0,.4);border:2px solid #3dff7a55;color:#7dff8a;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+  .hud-count .ic{color:#7dff8a}
+  .hud-count b{font-size:30px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;min-width:.7em;text-align:center}
+  .hud-count small{font-size:13px;font-weight:900;color:var(--muted)}
+  .hud-count.pop b{animation:hudpop .45s}
+  @keyframes hudpop{40%{transform:scale(1.5);color:#7dff8a}}
+  .bar{--n:5;position:relative;height:16px;border-radius:99px;border:3px solid rgba(0,0,0,.35);background:rgba(0,0,0,.4)}
+  .bar i{background:linear-gradient(90deg,#ffe066,#ff7a3d,#ff3355);box-shadow:0 0 12px rgba(255,200,60,.7)}
+  .bar::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--n) - 3px),rgba(30,8,60,.9) calc(100%/var(--n) - 3px),rgba(30,8,60,.9) calc(100%/var(--n)))}
+  @media (max-width:520px){.hud-q b{font-size:28px}.hud-state{font-size:14px;padding:7px 12px}.hud-count small{display:none}}
+  @media (prefers-reduced-motion:reduce){.hud *,.hud-state::before{animation:none!important}}
+
+  /* ===== 遊戲美術主題 ===== */
+  :root{--k:#1b0a3c;--k2:#140730;--gold:#ffd23f}
+  body{font-family:"Nunito","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-weight:900}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.08) 2px,transparent 2.5px) 0 0/22px 22px}
+  h1,h2,.sec,.rank-title,.intro-title{color:var(--gold);-webkit-text-stroke:7px var(--k);paint-order:stroke fill;text-shadow:0 5px 0 var(--k);letter-spacing:.06em}
+  .sec{font-size:19px}.sec::after{height:5px;background:var(--k);border-radius:4px}
+  .panel{background:linear-gradient(180deg,#36187f,#230d57);border:4px solid var(--k);border-radius:22px;box-shadow:0 0 0 3px #9b78ff,0 10px 0 var(--k2);backdrop-filter:none}
+  button,.filebtn,.link-btn{border:3px solid var(--k)!important;background:#5b3bb5;box-shadow:0 5px 0 var(--k2);text-shadow:0 2px 0 rgba(0,0,0,.35);letter-spacing:.05em;transition:transform .08s,box-shadow .08s}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--k2)}
+  button.primary{background:linear-gradient(180deg,#ff7a95,#e8203f);box-shadow:0 5px 0 #7a0c22}
+  button.ok,.btn-ok{background:linear-gradient(180deg,#5fe03a,#239b0c);box-shadow:0 5px 0 #0d4a05}
+  .start-btn,.intro-go,.btn-go{background:linear-gradient(180deg,#fff06b,#ff9d00)!important;color:#4a2200!important;text-shadow:0 2px 0 rgba(255,255,255,.6)!important;box-shadow:0 7px 0 #8a4a00,0 0 22px rgba(255,200,50,.55)!important;font-size:1.15em;letter-spacing:.14em}
+  .tabs button{background:#5b3bb5;border-radius:12px}
+  .tabs button[aria-selected="true"]{background:linear-gradient(180deg,#fff06b,#ffb300);color:#4a2200;text-shadow:none}
+  .hud-q,.hud-state,.hud-count{border:3px solid var(--k)!important;box-shadow:0 5px 0 var(--k2)}
+  .big-q{background:#fff;color:var(--k);text-shadow:none;border:4px solid var(--k);border-radius:20px;padding:16px 22px;box-shadow:0 0 0 3px var(--gold),0 8px 0 var(--k2)}
+  .opt{border:4px solid var(--k)!important;border-radius:18px;box-shadow:inset 0 -9px 0 rgba(0,0,0,.22),inset 0 4px 0 rgba(255,255,255,.28),0 7px 0 var(--k2)!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .opt .k{background:#fff;color:var(--k);border:3px solid var(--k);text-shadow:none;border-radius:50%}
+  .opt.correct{outline:5px solid var(--gold);animation:hudbump .6s}
+  .timer,.rank-title{-webkit-text-stroke:8px var(--k);paint-order:stroke fill;text-shadow:0 6px 0 var(--k)}
+  .bar{border-color:var(--k)}
+  .stepper-card,.gcard,.rule,.top5,.stat,.import-box,.tog{background:rgba(20,7,48,.55)!important;border:3px solid var(--k)!important;border-radius:16px;box-shadow:0 4px 0 var(--k2)}
+  .rule em,.rule .gi-box{border:3px solid var(--k)}
+  .rank-row,.top5-row,.lt{border:3px solid var(--k)!important;box-shadow:0 4px 0 var(--k2)}
+  .lt.done{border-color:#3dff7a!important;box-shadow:0 0 12px rgba(61,255,122,.6)}
+  .pill{border:2px solid var(--k);background:var(--gold);color:var(--k);text-shadow:none}
+  th{color:var(--gold)}
+  .kahoot-banner{background:var(--gold);color:var(--k);border:3px solid var(--k);box-shadow:0 3px 0 var(--k2)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 </head>
 <body>
 <div id="lobbyBg" aria-hidden="true"><div class="lb-rays"></div><div class="lb-glow"></div><div class="intro-floats" id="lobbyFloats"></div></div>
@@ -527,47 +583,47 @@
   <h1 class="game-chrome">舉卡奪冠</h1>
 
   <div class="tabs no-print game-chrome">
-    <button type="button" data-tab="quiz" aria-selected="true">競賽</button>
-    <button type="button" data-tab="scan">鏡頭測試</button>
-    <button type="button" data-tab="cards">列印座號卡</button>
-    <button type="button" data-tab="help">說明</button>
+    <button type="button" data-tab="quiz" aria-selected="true">戰場</button>
+    <button type="button" data-tab="scan">畫面校準</button>
+    <button type="button" data-tab="cards">製作戰牌</button>
+    <button type="button" data-tab="help">攻略</button>
   </div>
 
   <section class="panel on" id="tab-quiz">
     <div class="hud">
-      <span class="chip" id="qProgress">第 0 / 0 題</span>
-      <span class="chip" id="phaseLabel">準備中</span>
-      <span class="chip">已作答 <b id="detectCount">0</b> 人</span>
+      <span class="hud-q" id="qProgress"><i>LV</i><b>0</b><em>/ 0</em></span>
+      <span class="hud-state" id="phaseLabel" data-phase="lobby">準備中</span>
+      <span class="hud-count" id="detectBox"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg><b id="detectCount">0</b><small>人出牌</small></span>
     </div>
     <div class="bar"><i id="qBar"></i></div>
 
     <div id="phase-lobby">
       <div class="rule-tiles">
-        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-card"/></svg></em><b>舉牌作答</b><span>鏡頭自動掃描</span></div>
-        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-coin"/></svg></em><b>答對 +500</b><span>基礎分</span></div>
-        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-bolt"/></svg></em><b>越快越高分</b><span>速度分最高 +500</span></div>
+        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-card"/></svg></em><b>舉牌出擊</b><span>鏡頭自動鎖定</span></div>
+        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-coin"/></svg></em><b>命中 +500</b><span>基礎分</span></div>
+        <div class="rule"><em class="gi-box"><svg class="gi"><use href="#g-bolt"/></svg></em><b>快狠準</b><span>速度加成最高 +500</span></div>
       </div>
 
-      <h3 class="sec">遊戲設定</h3>
+      <h3 class="sec">戰前設定</h3>
       <div class="steppers">
-        <div class="stepper-card"><span class="sl">答題時間（秒）</span>
+        <div class="stepper-card"><span class="sl">出牌時間（秒）</span>
           <div class="stepper" data-step="5"><button type="button">−</button><input type="number" id="qSeconds" value="15" min="5" max="60"><button type="button">+</button></div></div>
-        <div class="stepper-card"><span class="sl">讀題時間（秒）</span>
+        <div class="stepper-card"><span class="sl">備戰時間（秒）</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="readSeconds" value="5" min="0" max="30"><button type="button">+</button></div></div>
-        <div class="stepper-card"><span class="sl">座號上限（人）</span>
+        <div class="stepper-card"><span class="sl">玩家人數上限</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="seatMax" value="50" min="1" max="50"><button type="button">+</button></div></div>
       </div>
       <div class="toggles">
         <label class="tog"><input type="checkbox" id="optMusic" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-music"/></svg> 背景音樂</span><small>進入網頁後點一下即開始播放</small></span></label>
-        <label class="tog"><input type="checkbox" id="optAutoNext" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-skip"/></svg> 自動下一題</span><small>公布答案 5 秒後自動前進</small></span></label>
+        <label class="tog"><input type="checkbox" id="optAutoNext" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-skip"/></svg> 自動下一關</span><small>公布答案 5 秒後自動前進</small></span></label>
         <label class="tog"><input type="checkbox" id="optShowCam"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-camera"/></svg> 顯示鏡頭畫面</span><small>除錯用，正式上課不用開</small></span></label>
       </div>
       <div class="vol-row"><svg class="ic"><use href="#i-vol"/></svg><input type="range" id="musicVol" min="0" max="100" value="40"><span class="muted" id="musicStatus">大廳：bgm.mp3　／　競賽：start.mp3（皆放在 html 旁邊）</span></div>
 
-      <button type="button" class="start-btn" id="btnStart">開始一局</button>
-      <div style="text-align:center"><button type="button" class="link-btn" id="btnResetScores">清空分數</button></div>
+      <button type="button" class="start-btn" id="btnStart">開始對戰</button>
+      <div style="text-align:center"><button type="button" class="link-btn" id="btnResetScores">重置戰績</button></div>
 
-      <h3 class="sec">題庫與名單</h3>
+      <h3 class="sec">關卡與玩家</h3>
       <details class="gcard">
         <summary><svg class="ic"><use href="#i-list"/></svg> 題庫 <span class="pill" id="importStatus">內建題目</span></summary>
         <div class="gbody">
@@ -580,9 +636,9 @@
         </div>
       </details>
       <details class="gcard">
-        <summary><svg class="ic"><use href="#i-users"/></svg> 學生名單 <span class="pill" id="rosterStatus">尚未上傳（顯示座號）</span></summary>
+        <summary><svg class="ic"><use href="#i-users"/></svg> 玩家名單 <span class="pill" id="rosterStatus">尚未上傳（顯示座號）</span></summary>
         <div class="gbody">
-          <p class="muted">每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、作答狀況和座號卡都會顯示姓名。</p>
+          <p class="muted">每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。</p>
           <p class="muted" id="rosterNote" style="color:#ffe066"></p>
           <div class="row">
             <label class="filebtn">選擇名單檔<input type="file" id="rosterFile" accept=".csv,.txt,.json,text/csv,text/plain,application/json"></label>
@@ -602,14 +658,14 @@
       <div class="reading-note" id="readingNote" style="display:none"></div>
       <div class="opts" id="optionsBox"></div>
       <div class="row" style="margin:8px 0">
-        <button type="button" class="ok" id="btnFinishEarly">提前結束並計分</button>
-        <button type="button" id="btnClearScan">清除本輪讀取</button>
+        <button type="button" class="ok" id="btnFinishEarly">提前結算</button>
+        <button type="button" id="btnClearScan">重新掃描</button>
       </div>
       <div class="cam-box">
         <video id="quizVideo" autoplay playsinline webkit-playsinline muted></video>
         <canvas id="quizOverlay"></canvas>
       </div>
-      <h3 class="sec">作答狀況 <span class="pill">答案公布前保密</span></h3>
+      <h3 class="sec">出牌狀況 <span class="pill">揭曉前隱藏</span></h3>
       <div class="muted" id="scanMsg" style="margin-bottom:6px"></div>
       <div class="live-list" id="scanLive"></div>
       <details class="gcard" style="margin-top:14px"><summary>備援輸入 <span class="pill">掃不到時使用</span></summary><div class="gbody">
@@ -628,22 +684,22 @@
       <h2 id="resultTitle">結果</h2>
       <div class="opts" id="resultOpts"></div>
       <div class="row" style="margin:12px 0">
-        <button type="button" class="primary" id="btnNext">下一題</button>
-        <button type="button" id="btnShowBoard">看總排行</button>
-        <label><input type="checkbox" id="optAutoNext2" checked> 自動下一題</label>
+        <button type="button" class="primary" id="btnNext">下一關</button>
+        <button type="button" id="btnShowBoard">總排行榜</button>
+        <label><input type="checkbox" id="optAutoNext2" checked> 自動下一關</label>
       </div>
     </div>
 
     <div id="phase-board" hidden>
-      <h2><svg class="ic"><use href="#i-trophy"/></svg> 座號排行榜</h2>
+      <h2><svg class="ic"><use href="#i-trophy"/></svg> 英雄榜</h2>
       <table>
         <thead><tr><th>#</th><th>座號</th><th>姓名</th><th>分數</th><th>答對</th></tr></thead>
         <tbody id="boardBody"></tbody>
       </table>
       <div class="row" style="margin-top:14px">
-        <button type="button" class="primary" id="btnContinue" hidden>繼續下一題</button>
-        <button type="button" id="btnExport">匯出 CSV</button>
-        <button type="button" id="btnNewGame">新的一局</button>
+        <button type="button" class="primary" id="btnContinue" hidden>繼續下一關</button>
+        <button type="button" id="btnExport">匯出戰績</button>
+        <button type="button" id="btnNewGame">再戰一局</button>
       </div>
     </div>
   </section>
@@ -656,7 +712,7 @@
       <div class="stat"><span>單次耗時（ms）</span><b id="scanMs">—</b></div>
     </div>
     <div class="cta-row">
-      <button type="button" class="btn-go" id="btnCam">開啟鏡頭</button>
+      <button type="button" class="btn-go" id="btnCam">開啟畫面</button>
       <button type="button" class="link-btn" id="btnCamStop" style="opacity:1;text-decoration:none;background:rgba(255,255,255,.14);padding:12px 18px;border-radius:12px;font-size:16px">關閉</button>
       <span class="pill st" id="camStatus" data-state="idle">未啟動</span>
     </div>
@@ -669,7 +725,7 @@
         </div>
       </div>
       <aside class="scan-side">
-        <div class="scan-side-title">目前偵測</div>
+        <div class="scan-side-title">畫面偵測</div>
         <div class="scan-side-count"><span id="liveIdCount">0</span> / 50 個 ID</div>
         <div class="muted" id="scanPerf" style="font-size:13px;margin:4px 0 10px">等待鏡頭啟動</div>
         <div class="id-list" id="detectIdList">
@@ -684,7 +740,7 @@
     <div class="no-print">
       <h3 class="sec" style="margin-top:0"><svg class="ic"><use href="#i-card"/></svg> 座號卡設定</h3>
       <div class="cards-setup">
-        <div class="stepper-card"><span class="sl">座號上限（人）</span>
+        <div class="stepper-card"><span class="sl">玩家人數上限</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="printMax" value="50" min="1" max="50"><button type="button">+</button></div></div>
         <div class="compass-card">
           <div class="compass"><span class="cA">A</span><span class="cB">B</span><span class="cC">C</span><span class="cD">D</span><i>座號</i></div>
@@ -707,7 +763,7 @@
       </select>
 
       <div class="cta-row">
-        <button type="button" class="btn-go" id="btnGenCards">產生卡片</button>
+        <button type="button" class="btn-go" id="btnGenCards">鑄造戰牌</button>
         <button type="button" class="btn-ok" id="btnPrint">列印</button>
         <span class="pill st" id="genStatus" data-state="idle">尚未產生</span>
       </div>
@@ -724,18 +780,18 @@
   </section>
 
   <section class="panel" id="tab-help">
-    <h2>玩法說明</h2>
+    <h2>戰鬥攻略</h2>
     <ol class="howto">
-      <li><b>領取座號卡</b><span>每位同學一張專屬座號卡，上面的號碼就是自己的座號。</span></li>
+      <li><b>領取戰牌</b><span>每位同學一張專屬座號卡，上面的號碼就是自己的座號。</span></li>
       <li><b>先讀題</b><span>題目出現後會先讀題幾秒，這時還看不到選項，也不會收答案。</span></li>
       <li><b>選項出現，開始倒數</b><span>A、B、C、D 四個選項出現後，答題倒數才開始。</span></li>
       <li><b>轉卡舉牌</b><span>把想選的字母轉到卡片的最上方，面向鏡頭舉起來：上 A、左 B、下 C、右 D。從 A 開始，每順時針轉 90°，就換成下一個選項。</span></li>
-      <li><b>越快越高分</b><span>答對得 500 分，再加最高 500 分的速度分，越早答對越高；答錯或沒作答 0 分。</span></li>
+      <li><b>快狠準</b><span>答對得 500 分，再加最高 500 分的速度分，越早答對越高；答錯或沒作答 0 分。</span></li>
       <li><b>答案以最後一次為準</b><span>被確認後想換答案可以重新轉牌，但最後確認的選項才算數。</span></li>
-      <li><b>公布答案與排名</b><span>每題結束先公布正確答案，接著顯示目前前 5 名，再進入下一題。</span></li>
-      <li><b>最終排名</b><span>全部題目結束後，顯示最終前 5 名。</span></li>
+      <li><b>公布答案與排名</b><span>每關結算先公布正確答案，接著顯示目前前 5 名，再進入下一關。</span></li>
+      <li><b>最終榜單</b><span>全部題目結束後，顯示最終前 5 名。</span></li>
     </ol>
-    <h3>舉牌小技巧</h3>
+    <h3>舉牌秘技</h3>
     <ul class="howto-tips">
       <li>卡片舉穩、舉高，面向鏡頭，不要被手指或頭擋住。</li>
       <li>不要傾斜太多，也避免卡片反光。</li>
@@ -744,14 +800,14 @@
   </section>
 </div>
 
-<button type="button" class="end-game no-print" id="btnEndGame">✕ 結束遊戲</button>
+<button type="button" class="end-game no-print" id="btnEndGame">✕ 離開戰場</button>
 <div id="endModal" class="end-modal" hidden>
   <div class="end-modal-box">
-    <h3>結束遊戲？</h3>
+    <h3>離開戰場？</h3>
     <p class="muted">會停止掃描並回到準備畫面。</p>
     <div class="row" style="justify-content:center">
-      <button type="button" id="btnEndCancel">繼續遊戲</button>
-      <button type="button" class="primary" id="btnEndOk">結束遊戲</button>
+      <button type="button" id="btnEndCancel">繼續戰鬥</button>
+      <button type="button" class="primary" id="btnEndOk">離開戰場</button>
     </div>
   </div>
 </div>
@@ -764,18 +820,18 @@
       <h1 class="rank-title intro-title">舉卡奪冠</h1>
       <div class="intro-chips"><span id="introQ"></span><span id="introT"></span><span id="introP"></span></div>
       <div class="intro-steps">
-        <div style="--i:0"><em class="gi-box"><svg class="gi"><use href="#g-book"/></svg></em><b>讀題</b></div><i>›</i>
-        <div style="--i:1"><em class="gi-box"><svg class="gi"><use href="#g-card"/></svg></em><b>舉牌作答</b></div><i>›</i>
-        <div style="--i:2"><em class="gi-box"><svg class="gi"><use href="#g-bolt"/></svg></em><b>越快越高分</b></div><i>›</i>
-        <div style="--i:3"><em class="gi-box"><svg class="gi"><use href="#g-trophy"/></svg></em><b>看排名</b></div>
+        <div style="--i:0"><em class="gi-box"><svg class="gi"><use href="#g-book"/></svg></em><b>備戰</b></div><i>›</i>
+        <div style="--i:1"><em class="gi-box"><svg class="gi"><use href="#g-card"/></svg></em><b>舉牌出擊</b></div><i>›</i>
+        <div style="--i:2"><em class="gi-box"><svg class="gi"><use href="#g-bolt"/></svg></em><b>快狠準</b></div><i>›</i>
+        <div style="--i:3"><em class="gi-box"><svg class="gi"><use href="#g-trophy"/></svg></em><b>登上榜首</b></div>
       </div>
-      <button type="button" class="intro-go" id="btnIntroGo">開始遊戲</button>
-      <div><button type="button" class="intro-back" id="btnIntroBack">‹ 返回設定</button></div>
+      <button type="button" class="intro-go" id="btnIntroGo">戰鬥開始！</button>
+      <div><button type="button" class="intro-back" id="btnIntroBack">‹ 返回戰前設定</button></div>
     </div>
     <div id="introCount" hidden>
-      <div class="ic-label">準備開始</div>
+      <div class="ic-label">準備戰鬥</div>
       <div class="ic-stage"><i class="ic-ring"></i><i class="ic-ring r2"></i><div class="ic-num" id="icNum">5</div></div>
-      <div class="ic-hint">請把紙卡準備好</div>
+      <div class="ic-hint">戰牌備好，舉起來！</div>
     </div>
   </div>
 </div>
@@ -784,12 +840,12 @@
   <div id="rankFx"></div>
   <div class="rank-inner">
     <div class="rank-kicker" id="rankSub"></div>
-    <h2 class="rank-title"><span class="rt-ic"><svg class="ic"><use href="#i-trophy"/></svg></span><span id="rankTitleText">目前排名</span></h2>
+    <h2 class="rank-title"><span class="rt-ic"><svg class="ic"><use href="#i-trophy"/></svg></span><span id="rankTitleText">目前戰況</span></h2>
     <div class="rank-list" id="rankList"></div>
     <div class="rank-actions">
-      <button type="button" class="primary" id="btnRankNext">下一題</button>
+      <button type="button" class="primary" id="btnRankNext">下一關</button>
       <button type="button" id="btnRankBoard" hidden>完整成績</button>
-      <label id="rankAutoLabel"><input type="checkbox" id="optAutoNext3" checked> 自動下一題</label>
+      <label id="rankAutoLabel"><input type="checkbox" id="optAutoNext3" checked> 自動下一關</label>
     </div>
   </div>
 </div>
@@ -884,7 +940,7 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 
 const ico = (n,c="") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-// ===== 學生名單 =====
+// ===== 玩家名單 =====
 let roster = {};
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nameOf = seat => roster[seat] || "";
@@ -1116,7 +1172,7 @@ $$(".tabs button").forEach(btn => {
 });
 
 function drawArucoCard(canvas, id){
-  if(!cvReady || !cvDictionary) throw new Error("OpenCV.js 尚未就緒，請稍後再產生卡片");
+  if(!cvReady || !cvDictionary) throw new Error("OpenCV.js 尚未就緒，請稍後再鑄造戰牌");
   if(id<0 || id>=100) throw new Error("DICT_5X5_100 的 ID 範圍為 0～99");
   const c=window.cv, S=640, edge=36, footer=100, markerSize=420;
   canvas.width=S;canvas.height=S+footer;
@@ -1209,7 +1265,7 @@ async function startCamera(videoEl){
     }catch(e){ lastErr=e; camStream=null; }
   }
   if(!camStream){
-    alert("無法開啟鏡頭："+(lastErr&&lastErr.message||lastErr||"未知"));
+    alert("無法開啟畫面："+(lastErr&&lastErr.message||lastErr||"未知"));
     return false;
   }
   try{
@@ -1341,10 +1397,17 @@ function setPhase(name){
   document.body.classList.toggle("in-lobby", name==="lobby");
   if(name==="lobby"){ const m=$("#endModal"); if(m) m.hidden=true; }
   ["lobby","intro","question","scan","result","rank","board"].forEach(p => { const el=$("#phase-"+p); if(el) el.hidden = p!==name; });
-  $("#phaseLabel").textContent = {lobby:"準備中",question:"競賽掃描中",scan:"掃描中",result:"看結果",rank:"排名",intro:"準備",board:"排行榜"}[name]||name;
+  $("#phaseLabel").dataset.phase = name;
+  $("#phaseLabel").textContent = {lobby:"準備",intro:"預備",question:"戰鬥中",scan:"鎖定出牌",result:"答案揭曉",rank:"排行榜",board:"最終榜單"}[name]||name;
+}
+function setQProgress(n,total){
+  const el=$("#qProgress"), b=el.querySelector("b"), changed=b.textContent!==String(n);
+  b.textContent=n; el.querySelector("em").textContent="/ "+total;
+  $("#qBar").parentElement.style.setProperty("--n", Math.max(1,total));
+  if(changed){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
 }
 function renderProgress(){
-  $("#qProgress").textContent = `第 ${qIndex+1} / ${QUESTIONS.length} 題`;
+  setQProgress(qIndex+1, QUESTIONS.length);
   $("#qBar").style.width = (qIndex/QUESTIONS.length*100)+"%";
 }
 function fillSimSeats(){
@@ -1425,7 +1488,8 @@ function updateScanLive(){
     + `<div class="live-grid${seats.length>30?" compact":""}">${tiles}</div>`;
 }
 function updateDetectCount(){
-  $("#detectCount").textContent = Object.keys(roundData).filter(s => roundData[s].answer).length;
+  const dc=$("#detectCount"), nv=String(Object.keys(roundData).filter(s => roundData[s].answer).length);
+  if(dc.textContent!==nv){ dc.textContent=nv; const bx=$("#detectBox"); bx.classList.remove("pop"); void bx.offsetWidth; bx.classList.add("pop"); }
 }
 
 function scoreForSeat(d, correctLetter, durationMs){
@@ -1508,7 +1572,7 @@ function revealOptions(){
   answering = true;
   setShown($("#readingNote"), false);
   setShown($("#optionsBox"), true); setShown($("#timer"), true);
-  $("#btnFinishEarly").textContent = "提前結束並計分";
+  $("#btnFinishEarly").textContent = "提前結算";
   remain = questionDurationSec;
   questionStartedAt = performance.now();
   $("#timer").textContent = remain; $("#timer").classList.remove("hot");
@@ -1571,7 +1635,7 @@ $("#btnRankNext").onclick=()=>{
 $("#btnRankBoard").onclick=()=>{ cancelRankAuto(); showBoard(true); };
 $("#btnShowBoard").onclick=()=>showBoard(false);
 $("#btnContinue").onclick=()=>{ if(qIndex>=QUESTIONS.length-1) showRank(true); else { qIndex++; showQuestion(); } };
-$("#btnNewGame").onclick=()=>{ clearInterval(readTimerId); clearInterval(timerId); answering=false; stopCamera(); scores={}; ensureScores(); setPhase("lobby"); qIndex=0; $("#qProgress").textContent="第 0 / 0 題"; $("#qBar").style.width="0%"; };
+$("#btnNewGame").onclick=()=>{ clearInterval(readTimerId); clearInterval(timerId); answering=false; stopCamera(); scores={}; ensureScores(); setPhase("lobby"); qIndex=0; setQProgress(0,0); $("#qBar").style.width="0%"; };
 $("#btnExport").onclick=()=>{
   const rows=[["排名","座號","姓名","分數","答對題數"]];
   Object.keys(scores).map(Number).map(seat=>({seat,score:scores[seat].score,correct:scores[seat].correct}))
@@ -1665,7 +1729,7 @@ $("#btnRosterTemplate").onclick = ()=>{
 };
 try{ const saved = JSON.parse(localStorage.getItem("classroomRoster")||"null"); if(saved && Object.keys(saved).length) applyRoster(saved,false); }catch(e){}
 
-// ===== 背景音樂 & 自動下一題 =====
+// ===== 背景音樂 & 自動下一關 =====
 // lobby：bgm.mp3　／　競賽中：start.mp3（進入遊戲時切換）
 const MUSIC_FILE = "bgm.mp3";
 const START_MUSIC_FILE = "start.mp3";
@@ -1877,18 +1941,18 @@ function cancelRankAuto(){
   clearInterval(rankTimer); rankTimer = null;
   rankAnimIds.forEach(clearTimeout); rankAnimIds = [];
   clearRankFx();
-  const b = $("#btnRankNext"); if(b) b.textContent = "下一題";
+  const b = $("#btnRankNext"); if(b) b.textContent = "下一關";
 }
 function startRankAuto(afterMs){
   clearInterval(rankTimer);
   if(!autoNext) return;
   let left = Math.max(3, Math.round(afterMs/1000) + 3);
   const b = $("#btnRankNext");
-  b.textContent = "下一題（" + left + "）";
+  b.textContent = "下一關（" + left + "）";
   rankTimer = setInterval(()=>{
     left--;
     if(left<=0){ cancelRankAuto(); if(phase==="rank") b.click(); }
-    else b.textContent = "下一題（" + left + "）";
+    else b.textContent = "下一關（" + left + "）";
   },1000);
 }
 function animateNumber(el, from, to, ms){
@@ -1969,21 +2033,21 @@ function showRankSwap(cur, prev, top){
 function showRank(final=false){
   setPhase("rank");
   rankFinal = final;
-  $("#rankTitleText").textContent = final ? "最終排名" : "目前排名";
+  $("#rankTitleText").textContent = final ? "最終榜單" : "目前戰況";
   $("#btnRankBoard").hidden = !final;
   $("#rankAutoLabel").style.display = final ? "none" : "";
   const cur = rankOrder(seat => scores[seat]);
   const prev = rankOrder(seat => prevSnap[seat] || {score:0,correct:0});
   const top = cur.arr.slice(0,5);
   clearRankFx();
-  $("#rankSub").textContent = final ? `全部 ${QUESTIONS.length} 題結束` : `第 ${qIndex+1} / ${QUESTIONS.length} 題結束`;
+  $("#rankSub").textContent = final ? `全部 ${QUESTIONS.length} 關結算` : `第 ${qIndex+1} / ${QUESTIONS.length} 關結算`;
   const list = $("#rankList");
   list.classList.remove("swap"); list.style.height = "";
   const medal = i => `<span class="medal m${i+1}">${i+1}</span>`;
   const STEP = 520, COUNT = 900;
   if(!top.length){
     list.innerHTML = '<div class="muted" style="text-align:center">還沒有人得分</div>';
-    if(final) $("#btnRankNext").textContent = "新的一局"; else startRankAuto(0);
+    if(final) $("#btnRankNext").textContent = "再戰一局"; else startRankAuto(0);
     return;
   }
   if(!final && prev.arr.length>0){ showRankSwap(cur, prev, top); return; }
@@ -2020,13 +2084,13 @@ function showRank(final=false){
   rankAnimIds.push(setTimeout(()=>{ if(phase==="rank") burstConfetti(final ? 130 : 70); }, revealAt));
   if(final){
     [2200, 4600, 7000].forEach(t=>rankAnimIds.push(setTimeout(()=>{ if(phase==="rank") burstConfetti(60); }, revealAt + t)));
-    $("#btnRankNext").textContent = "新的一局";
+    $("#btnRankNext").textContent = "再戰一局";
   }else{
     startRankAuto((top.length-1)*STEP + COUNT + 400);
   }
 }
 
-function nextBtnBase(){ return "下一題"; }
+function nextBtnBase(){ return "下一關"; }
 function cancelAutoNext(){
   clearInterval(autoNextTimer); autoNextTimer = null;
   const b = $("#btnNext"); if(b) b.textContent = nextBtnBase();
