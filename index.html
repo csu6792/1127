@@ -561,7 +561,44 @@
     #phase-question .q-side{position:sticky;top:12px;margin-top:0;max-height:calc(100vh - 24px);overflow:auto}
     #phase-question .q-main .opts{margin:14px 0}
   }
-  .wrap{max-width:min(96vw,1440px)}
+  .wrap:has(#phase-question:not([hidden])){max-width:min(96vw,1440px)}
+  .wrap{transition:max-width .45s cubic-bezier(.2,.8,.2,1)}
+  @media (prefers-reduced-motion:reduce){.wrap{transition:none}}
+  /* 全員完成橫幅 / 揭曉 / 連擊 */
+  #fxBanner{position:fixed;left:50%;top:42%;z-index:200;pointer-events:none;opacity:0;white-space:nowrap;font-size:clamp(44px,9vw,110px);font-weight:900;color:var(--gold);-webkit-text-stroke:12px var(--k);paint-order:stroke fill;text-shadow:0 8px 0 var(--k);letter-spacing:.08em;transform:translate(-50%,-50%) scale(.3)}
+  #fxBanner.show{animation:fxbanner 1.1s cubic-bezier(.2,1.3,.4,1) forwards}
+  @keyframes fxbanner{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}40%{transform:translate(-50%,-50%) scale(1) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+  #resultOpts .opt{transition:transform .4s cubic-bezier(.2,1.4,.4,1),filter .4s,opacity .4s,box-shadow .4s}
+  #resultOpts .opt.correct{transform:scale(1.07);position:relative;z-index:2;box-shadow:inset 0 -9px 0 rgba(0,0,0,.2),0 0 0 5px var(--gold),0 0 40px 10px rgba(255,210,63,.85),0 7px 0 var(--k2)!important;animation:goldpop .7s ease-out}
+  #resultOpts .opt.wrong{filter:grayscale(.9) brightness(.5);opacity:.65;transform:scale(.96)}
+  @keyframes goldpop{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1.07)}}
+  #comboBox{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .combo{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:14px;background:rgba(20,7,48,.75);border:3px solid var(--k);box-shadow:0 4px 0 var(--k2);animation:combin .5s both}
+  .combo b{color:var(--gold);font-size:1.2em}
+  .combo .flame{width:var(--fs,28px);height:var(--fs,28px);flex:none;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+  .combo.lv4{border-color:#ff9d00;box-shadow:0 4px 0 var(--k2),0 0 14px rgba(255,150,0,.7)}
+  .combo.lv6{border-color:#ff3355;box-shadow:0 4px 0 var(--k2),0 0 26px 4px rgba(255,60,80,.8)}
+  @keyframes flick{from{transform:scale(1,.92) rotate(-3deg)}to{transform:scale(1.1,1.14) rotate(3deg)}}
+  @keyframes combin{from{opacity:0;transform:translateY(14px) scale(.8)}}
+  @media (prefers-reduced-motion:reduce){.combo .flame{animation:none}}
+  .ai-prompt{display:block;width:100%;box-sizing:border-box;resize:vertical;padding:12px 14px;font:700 14px/1.6 "Noto Sans TC",system-ui,sans-serif;color:#fff;background:rgba(20,7,48,.8);border:3px solid var(--k);border-radius:14px;box-shadow:inset 0 4px 0 rgba(0,0,0,.3)}
+  #aiGuide>summary .pill{background:var(--gold);color:var(--k)}
+  /* 名單格式圖示說明 */
+  .fmt-p{display:block}.fmt-t{display:none}body.team-mode .fmt-p{display:none}body.team-mode .fmt-t{display:block}
+  .fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .fmt-card{border:3px solid var(--k);border-radius:14px;overflow:hidden;background:#fff;color:var(--k);box-shadow:0 4px 0 var(--k2)}
+  .fmt-bar{display:flex;align-items:center;gap:5px;padding:6px 10px;background:linear-gradient(180deg,#ffe35c,#ffb300);border-bottom:3px solid var(--k);font-size:12px;font-weight:900}
+  .fmt-bar i{width:9px;height:9px;border-radius:50%;background:var(--k);opacity:.45}
+  .fmt-body{padding:8px 10px;font:700 14px/1.7 ui-monospace,Menlo,Consolas,monospace}
+  .fmt-body .ln{display:inline-block;width:1.4em;margin-right:8px;text-align:right;color:#a39cc4;user-select:none}
+  .fmt-card table{width:100%;border-collapse:collapse;font:700 14px system-ui,sans-serif}
+  .fmt-card th,.fmt-card td{border:1px solid #cfc8ee;padding:3px 8px;text-align:left;color:var(--k)}
+  .fmt-card th{background:#efeaff;text-align:center;width:2em}
+  .fmt-card tr.hd td{background:#fff3c4}
+  .fmt-cap{padding:6px 10px;background:#efeaff;border-top:3px solid var(--k);font-size:12px;font-weight:900}
+  .fmt-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+  .fmt-steps b{padding:6px 12px;border-radius:12px;background:#5b3bb5;border:3px solid var(--k);box-shadow:0 3px 0 var(--k2);font-size:14px}
+  .fmt-steps em{font-style:normal;color:var(--gold);font-size:20px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 </head>
@@ -648,10 +685,65 @@
           </div>
         </div>
       </details>
+      <details class="gcard" id="aiGuide">
+        <summary><svg class="ic"><use href="#i-list"/></svg> AI 出題助手 <span class="pill">教材變題庫</span></summary>
+        <div class="gbody">
+          <p class="muted">有 PDF 或投影片？交給任何 AI（Claude、ChatGPT、Gemini 都可以）幫你出題，再貼進來就能開戰。</p>
+          <ol class="howto">
+            <li><b>準備教材</b><span>AI 支援上傳檔案時，直接上傳 PDF；投影片先另存成 PDF。不能上傳時，把教材文字複製貼給 AI。教材很長時，一次只給一個單元，出題會更準。</span></li>
+            <li><b>複製提示詞，貼給 AI</b><span>下面框裡的【　】可以改，像是題數和年級。先跟教材一起送出。</span></li>
+          </ol>
+          <textarea id="aiPrompt" class="ai-prompt" readonly rows="14">請你擔任老師的出題助手。根據我提供的教材（PDF／投影片／文字），出【10】題四選一選擇題，給【國小五年級】學生課堂搶答使用。
+
+要求：
+1. 每題 4 個選項，只有 1 個正確答案；錯誤選項要合理，不要明顯荒謬。
+2. 題目 40 字以內，每個選項 15 字以內（會投影在教室大螢幕，字要少）。
+3. 只考教材裡有的內容，不要加入教材沒有的知識。
+4. 正確答案要平均分散在 A、B、C、D，不要集中在同一個字母。
+5. 難度由易到難排列。
+6. 不要出「以上皆是」「以上皆非」這類選項。
+
+輸出格式：只輸出一份 JSON，不要加任何說明文字，也不要加 ```。格式如下：
+{"title":"教材名稱","seconds":20,"questions":[{"q":"題目文字","options":["選項A","選項B","選項C","選項D"],"answer":"B"}]}
+answer 只能填 A、B、C、D 其中一個字母。</textarea>
+          <div class="row" style="margin:8px 0"><button type="button" class="ok" id="btnAiCopy">複製提示詞</button></div>
+          <ol class="howto" start="3">
+            <li><b>先看過再用</b><span>AI 偶爾會出錯。快速看一遍題目和答案，答案有錯就請 AI 修正，或直接改 JSON 裡的 answer。</span></li>
+            <li><b>貼上匯入</b><span>把 AI 給的整段 JSON 貼到下面，按「貼上匯入」。成功會顯示「已載入 N 題」。也可以存成 .json 檔，用上面的「選擇題庫檔」匯入。</span></li>
+          </ol>
+          <textarea id="aiPaste" class="ai-prompt" rows="5" placeholder="把 AI 給你的 JSON 貼在這裡"></textarea>
+          <div class="row" style="margin:8px 0"><button type="button" class="primary" id="btnAiPaste">貼上匯入</button><span class="muted" id="aiPasteMsg"></span></div>
+          <h3>小技巧</h3>
+          <ul class="howto-tips">
+            <li>第一次先請 AI 出 3 題試試，確認格式能匯入，再要整份。</li>
+            <li>匯入失敗時，把畫面上的錯誤訊息貼回 AI，請它「依格式重新輸出」。</li>
+            <li>想要某個範圍的題目，在提示詞加一句，例如「只出第 3 章」或「多出應用題」。</li>
+            <li>題目要配圖時，圖片網址放在每題的 image 欄位，沒有圖就不用寫。</li>
+          </ul>
+        </div>
+      </details>
       <details class="gcard">
         <summary><svg class="ic"><use href="#i-users"/></svg> <span data-p="玩家名單" data-t="戰隊名單">玩家名單</span> <span class="pill" id="rosterStatus">尚未上傳（顯示座號）</span></summary>
         <div class="gbody">
           <p class="muted" data-p="每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。" data-t="每行「隊伍號,隊名」，或只放隊名（一行一隊，依序為 1、2、3…）。上傳後，排名、出牌狀況和戰牌都會顯示隊名。">每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。</p>
+<div class="fmt-p">
+<div class="fmt">
+<div class="fmt-card fmt-sheet"><div class="fmt-bar"><i></i><i></i><i></i> 試算表（Excel／Google）</div><table><tr><th></th><th>A</th><th>B</th></tr><tr class="hd"><th>1</th><td>座號</td><td>姓名</td></tr><tr><th>2</th><td>1</td><td>王小明</td></tr><tr><th>3</th><td>2</td><td>李小華</td></tr><tr><th>4</th><td>3</td><td>陳大同</td></tr></table><div class="fmt-cap">第 1 欄座號、第 2 欄姓名</div></div>
+<div class="fmt-card"><div class="fmt-bar"><i></i><i></i><i></i> 記事本（.txt／.csv）</div><div class="fmt-body"><div><span class="ln">1</span>座號,姓名</div><div><span class="ln">2</span>1,王小明</div><div><span class="ln">3</span>2,李小華</div><div><span class="ln">4</span>3,陳大同</div></div><div class="fmt-cap">每行一筆，中間用逗號隔開</div></div>
+<div class="fmt-card"><div class="fmt-bar"><i></i><i></i><i></i> 只放名稱</div><div class="fmt-body"><div><span class="ln">1</span>王小明</div><div><span class="ln">2</span>李小華</div><div><span class="ln">3</span>陳大同</div></div><div class="fmt-cap">依序當作 1、2、3 號</div></div>
+</div>
+<div class="fmt-steps"><b>① 整理名單</b><em>→</em><b>② 另存成 CSV（UTF-8）或 TXT</b><em>→</em><b>③ 按「選擇名單檔」</b></div>
+<ul class="howto-tips"><li>檔案請用 UTF-8 編碼，否則中文會變亂碼（Excel 另存時選「CSV UTF-8」）。</li><li>第一行寫「座號,姓名」這種標題也可以，會自動略過。</li><li>最多 50 人；座號可以跳號，沒寫名字的座號會直接顯示座號。</li></ul>
+</div>
+<div class="fmt-t">
+<div class="fmt">
+<div class="fmt-card fmt-sheet"><div class="fmt-bar"><i></i><i></i><i></i> 試算表（Excel／Google）</div><table><tr><th></th><th>A</th><th>B</th></tr><tr class="hd"><th>1</th><td>隊伍</td><td>隊名</td></tr><tr><th>2</th><td>1</td><td>火龍隊</td></tr><tr><th>3</th><td>2</td><td>冰霜隊</td></tr><tr><th>4</th><td>3</td><td>雷電隊</td></tr></table><div class="fmt-cap">第 1 欄隊伍、第 2 欄隊名</div></div>
+<div class="fmt-card"><div class="fmt-bar"><i></i><i></i><i></i> 記事本（.txt／.csv）</div><div class="fmt-body"><div><span class="ln">1</span>隊伍,隊名</div><div><span class="ln">2</span>1,火龍隊</div><div><span class="ln">3</span>2,冰霜隊</div><div><span class="ln">4</span>3,雷電隊</div></div><div class="fmt-cap">每行一筆，中間用逗號隔開</div></div>
+<div class="fmt-card"><div class="fmt-bar"><i></i><i></i><i></i> 只放名稱</div><div class="fmt-body"><div><span class="ln">1</span>火龍隊</div><div><span class="ln">2</span>冰霜隊</div><div><span class="ln">3</span>雷電隊</div></div><div class="fmt-cap">依序當作隊伍 1、2、3</div></div>
+</div>
+<div class="fmt-steps"><b>① 整理名單</b><em>→</em><b>② 另存成 CSV（UTF-8）或 TXT</b><em>→</em><b>③ 按「選擇名單檔」</b></div>
+<ul class="howto-tips"><li>檔案請用 UTF-8 編碼，否則中文會變亂碼（Excel 另存時選「CSV UTF-8」）。</li><li>第一行寫「隊伍,隊名」這種標題也可以，會自動略過。</li><li>最多 50 隊；隊伍號對應戰牌上的號碼，沒寫隊名的隊伍會直接顯示隊伍號。</li></ul>
+</div>
           <p class="muted" id="rosterNote" style="color:#ffe066"></p>
           <div class="row">
             <label class="filebtn">選擇名單檔<input type="file" id="rosterFile" accept=".csv,.txt,.json,text/csv,text/plain,application/json"></label>
@@ -700,6 +792,7 @@
     <div id="phase-result" hidden>
       <h2 id="resultTitle">結果</h2>
       <div class="opts" id="resultOpts"></div>
+      <div id="comboBox"></div>
       <div class="row" style="margin:12px 0">
         <button type="button" class="primary" id="btnNext">下一關</button>
         <button type="button" id="btnShowBoard">總排行榜</button>
@@ -962,6 +1055,7 @@ const ico = (n,c="") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-$
 let roster = {};
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nameOf = seat => roster[seat] || "";
+var allDoneLock = false;
 var teamMode = (function(){try{return localStorage.getItem("classroomTeam")==="1"}catch(e){return false}})();
 const seatLabel = seat => teamMode ? (nameOf(seat) ? `隊伍 ${seat}　${esc(nameOf(seat))}` : `隊伍 ${seat}`) : nameOf(seat) ? `${seat} 號 ${esc(nameOf(seat))}` : `座號 ${seat}`;
 function parseRoster(text){
@@ -1491,18 +1585,36 @@ function liveSeats(){
   Object.keys(roundData).map(Number).forEach(n=>{ if(!list.includes(n)) list.push(n); });
   return list.sort((a,b)=>a-b);
 }
+let _ac=null;
+function sfxDing(){ try{
+  _ac=_ac||new (window.AudioContext||window.webkitAudioContext)(); if(_ac.state==="suspended") _ac.resume();
+  const t=_ac.currentTime, o=_ac.createOscillator(), g=_ac.createGain(), v=(typeof musicVol==="number"?musicVol:.4)*.55;
+  o.type="triangle"; o.frequency.setValueAtTime(880,t); o.frequency.setValueAtTime(1320,t+.07);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+.38);
+  o.connect(g); g.connect(_ac.destination); o.start(t); o.stop(t+.4);
+}catch(e){} }
+function showBanner(text){
+  let b=$("#fxBanner"); if(!b){ b=document.createElement("div"); b.id="fxBanner"; document.body.appendChild(b); }
+  b.textContent=text; b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+}
 function updateScanLive(){
   const el = $("#scanLive"); if(!el) return;
   const seats = liveSeats();
   const done = new Set(seats.filter(s => roundData[s] && roundData[s].answer));
   const total = seats.length || 1;
+  let _newDone=false;
   const tiles = seats.map(s=>{
     const isDone = done.has(s);
-    const pop = isDone && !livePrev.has(s);
+    const pop = isDone && !livePrev.has(s); if(pop) _newDone=true;
     const nm = nameOf(s);
     return `<div class="lt${isDone?" done":""}${pop?" pop":""}" title="${isDone?"已作答":"尚未作答"}"><span class="n">${s}</span>${nm?`<span class="nm">${esc(nm)}</span>`:""}<span class="ck">✓</span></div>`;
   }).join("");
   livePrev = done;
+  if(_newDone) sfxDing();
+  if(phase==="question" && answering && !allDoneLock && seats.length && seats.every(x=>roundData[x]&&roundData[x].stable)){
+    allDoneLock=true; clearInterval(timerId); showBanner("答題完成！");
+    setTimeout(()=>{ if(phase==="question") gradeRound(); },1100);
+  }
   el.innerHTML = `<div class="live-sum"><b>${done.size}</b> / ${seats.length} ${teamMode?"隊":"人"}已出牌<div class="live-sumbar"><i style="width:${Math.round(done.size/total*100)}%"></i></div></div>`
     + `<div class="live-grid${seats.length>30?" compact":""}">${tiles}</div>`;
 }
@@ -1527,7 +1639,7 @@ function applyCamVisibility(){
 function showQuestion(){
   const item=QUESTIONS[qIndex]; if(!item){ showRank(true); return; }
   clearInterval(readTimerId); clearInterval(timerId);
-  roundData = {}; answering = false; livePrev = new Set();
+  roundData = {}; answering = false; livePrev = new Set(); allDoneLock = false;
   updateScanLive(); updateDetectCount(); renderProgress(); setPhase("question");
   fillSimSeats();
   $("#questionText").textContent=item.q;
@@ -1621,15 +1733,25 @@ function gradeRound(){
     }
   });
   gained.sort((a,b)=>a.t-b.t);
+  const okSet=new Set(gained.map(g=>g.seat));
+  Object.keys(scores).forEach(k=>{ const c=scores[k]; c.combo = okSet.has(+k) ? (c.combo||0)+1 : 0; });
   setPhase("result");
   stopCamera();
-  $("#resultTitle").textContent=`正確答案：${correctLetter}　${item.options[item.answer]}`;
+  $("#resultTitle").textContent="鎖定答案…"; $("#comboBox").innerHTML="";
   const counts = {A:0,B:0,C:0,D:0};
   Object.values(roundData).forEach(d=>{ if(d.answer && counts[d.answer]!=null) counts[d.answer]++; });
   $("#resultOpts").innerHTML=item.options.map((t,i)=>{
     const L=LETTERS[i];
-    return `<div class="opt ${L.toLowerCase()} ${L===correctLetter?"correct":"wrong"}"><span class="k">${L}</span><span>${t}（${counts[L]}人）</span></div>`;
+    return `<div class="opt ${L.toLowerCase()} "><span class="k">${L}</span><span>${t}（${counts[L]}人）</span></div>`;
   }).join("");
+  setTimeout(()=>{
+    if(phase!=="result") return;
+    $("#resultTitle").textContent=`正確答案：${correctLetter}　${item.options[item.answer]}`;
+    $$("#resultOpts .opt").forEach((o,i)=>o.classList.add(LETTERS[i]===correctLetter?"correct":"wrong"));
+    $("#comboBox").innerHTML = Object.keys(scores).map(Number).filter(k=>scores[k].combo>=2)
+      .sort((a,b)=>scores[b].combo-scores[a].combo).slice(0,6).map(k=>{ const n=scores[k].combo;
+        return `<span class="combo lv${n>=6?6:n>=4?4:2}" style="--fs:${Math.min(56,22+n*5)}px"><svg class="flame" viewBox="0 0 24 24"><path d="M12 1c1.5 4-4 6-4 11a4 4 0 0 0 8 0c0-2-.8-3.4-1.6-4.6C16.5 9 19 11.5 19 15a7 7 0 0 1-14 0C5 8.5 10 6.5 12 1z" fill="url(#gdGold)" stroke="#1b0a3c" stroke-width="1.6" stroke-linejoin="round"/></svg>${seatLabel(k)} <b>${n} 連擊</b></span>`; }).join("");
+  },600);
   startAutoNext();
 }
 
@@ -2175,6 +2297,20 @@ $$(".stepper").forEach(st=>{
 $("#btnEndGame").onclick = ()=>{ $("#endModal").hidden = false; };
 $("#btnEndCancel").onclick = ()=>{ $("#endModal").hidden = true; };
 $("#btnEndOk").onclick = ()=>{ $("#endModal").hidden = true; $("#btnNewGame").click(); };
+// AI 出題助手：複製提示詞、貼上匯入
+$("#btnAiCopy").onclick = async () => {
+  const t=$("#aiPrompt"), b=$("#btnAiCopy");
+  try{ await navigator.clipboard.writeText(t.value); }catch(e){ t.select(); document.execCommand("copy"); }
+  b.textContent="已複製！"; setTimeout(()=>{ b.textContent="複製提示詞"; },1500);
+};
+$("#btnAiPaste").onclick = () => {
+  const msg=$("#aiPasteMsg");
+  try{
+    const t=$("#aiPaste").value.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+    loadQuestionBank(JSON.parse(t));
+    msg.style.color="#7dff8a"; msg.textContent="✓ 匯入成功，"+$("#importStatus").textContent;
+  }catch(e){ msg.style.color="#ff8aa0"; msg.textContent="✗ "+e.message+"（可把這段訊息貼回 AI 請它修正）"; }
+};
 // 隊伍戰：一張戰牌 = 一隊，介面用字切換
 function applyTeamUI(){
   document.body.classList.toggle("team-mode", teamMode);
