@@ -1337,6 +1337,30 @@ $$(".tabs button").forEach(btn => {
   };
 });
 
+const RUNE_SYM={A:["#ff6a3a","M12 1c1.5 4-4 6-4 11a4 4 0 0 0 8 0c0-2-.8-3.4-1.6-4.6C16.5 9 19 11.5 19 15a7 7 0 0 1-14 0C5 8.5 10 6.5 12 1z",1],
+  B:["#4fd0e8","M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0C19 11.5 16 8 12 2z",1],
+  C:["#4de08a","M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8",0],
+  D:["#ffb030","M2 19L9 6l4 7 3-4 6 10z",1]};
+function drawCardFooter(ctx,S,id){
+  const F='"Noto Sans TC",system-ui,sans-serif', y0=S+8, nm=nameOf(id)||"";
+  let txt=(teamMode?"隊伍 ":"座號 ")+id+(nm?"　"+nm:""), fs=34;
+  ctx.save(); ctx.lineJoin="round"; ctx.beginPath();
+  ctx.moveTo(40,y0); ctx.lineTo(S-40,y0); ctx.lineTo(S-24,y0+29); ctx.lineTo(S-40,y0+58); ctx.lineTo(40,y0+58); ctx.lineTo(24,y0+29); ctx.closePath();
+  ctx.fillStyle="#2a1450"; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle="#ffd23f"; ctx.stroke();
+  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle="#ffe9a8";
+  ctx.font=`900 ${fs}px ${F}`; while(ctx.measureText(txt).width>S-140 && fs>18){ fs-=2; ctx.font=`900 ${fs}px ${F}`; }
+  ctx.fillText(txt,S/2,y0+24);
+  ctx.font=`700 13px ${F}`; ctx.fillStyle="rgba(255,233,168,.75)"; ctx.fillText("答案轉到最上方再舉起",S/2,y0+46);
+  ctx.restore();
+  [["A","上"],["B","左"],["C","下"],["D","右"]].forEach(([L,dir],i)=>{
+    const cx=S/2+(i-1.5)*140, cy=S+84, [c,d,f]=RUNE_SYM[L], p=new Path2D(d);
+    ctx.save(); ctx.translate(cx-28,cy); ctx.beginPath(); ctx.arc(0,0,15,0,6.2832); ctx.fillStyle="#2a1450"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle="#ffd23f"; ctx.stroke();
+    ctx.scale(.7,.7); ctx.translate(-12,-12);
+    if(f){ ctx.fillStyle=c; ctx.fill(p); ctx.lineWidth=1.2; ctx.strokeStyle="#1b0a3c"; ctx.stroke(p); } else { ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.strokeStyle=c; ctx.stroke(p); }
+    ctx.restore();
+    ctx.fillStyle="#3a2410"; ctx.font=`900 22px ${F}`; ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillText(dir+" "+L,cx-8,cy+1);
+  });
+}
 function runeBg(ctx,S,H){
   const g=ctx.createRadialGradient(S/2,S/2,60,S/2,S/2,S*.8); g.addColorStop(0,"#fff8e4"); g.addColorStop(1,"#e8d3a0");
   ctx.fillStyle=g; ctx.fillRect(0,0,S,S+H); ctx.fillStyle="#f1e3bd"; ctx.fillRect(0,S,S,H);
@@ -1347,10 +1371,7 @@ function runeBg(ctx,S,H){
   ctx.lineWidth=3; for(let k=0;k<48;k++){ const a=k*Math.PI/24; ctx.beginPath(); ctx.moveTo(S/2+Math.cos(a)*352,S/2+Math.sin(a)*352); ctx.lineTo(S/2+Math.cos(a)*364,S/2+Math.sin(a)*364); ctx.stroke(); }
   ctx.restore();
   [[40,40],[S-40,40],[40,S-40],[S-40,S-40]].forEach(([x,y])=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4); ctx.fillStyle="#3a2410"; ctx.fillRect(-9,-9,18,18); ctx.fillStyle="#ffd23f"; ctx.fillRect(-5,-5,10,10); ctx.restore(); });
-  const sym={A:["#ff6a3a","M12 1c1.5 4-4 6-4 11a4 4 0 0 0 8 0c0-2-.8-3.4-1.6-4.6C16.5 9 19 11.5 19 15a7 7 0 0 1-14 0C5 8.5 10 6.5 12 1z",1],
-    B:["#4fd0e8","M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0C19 11.5 16 8 12 2z",1],
-    C:["#4de08a","M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8",0],
-    D:["#ffb030","M2 19L9 6l4 7 3-4 6 10z",1]};
+  const sym=RUNE_SYM;
   [["A",S/2,58,0],["D",S-58,S/2,Math.PI/2],["C",S/2,S-58,Math.PI],["B",58,S/2,-Math.PI/2]].forEach(([L,x,y,rot])=>{
     ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
     ctx.beginPath(); ctx.arc(0,0,36,0,6.2832); ctx.fillStyle="#2a1450"; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle="#ffd23f"; ctx.stroke();
@@ -1388,9 +1409,7 @@ function drawArucoCard(canvas, id){
     ctx.drawImage(markerCanvas,markerX,markerY,markerSize,markerSize);
   }finally{markerMat.delete();}
   if(!rune){ctx.strokeStyle="#222";ctx.lineWidth=4;ctx.strokeRect(2,2,S-4,S-4);}
-  ctx.fillStyle="#111";ctx.font="bold 36px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((teamMode?"隊伍 ":"座號 ")+id+(nameOf(id)?"　"+nameOf(id):""),S/2,S+38,S-40);
-  ctx.font="bold 20px system-ui,sans-serif";ctx.fillStyle="#444";ctx.fillText("把答案字母轉到最上方再舉起",S/2,S+70);
-  ctx.font="18px system-ui,sans-serif";ctx.fillStyle="#666";ctx.fillText((rune?"上 火A · 左 水B · 下 風C · 右 土D（順時針轉）":"上A · 左B · 下C · 右D（順時針轉）"),S/2,S+92);
+  drawCardFooter(ctx,S,id);
 }
 
 function genCards(){
