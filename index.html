@@ -599,8 +599,47 @@
   .fmt-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
   .fmt-steps b{padding:6px 12px;border-radius:12px;background:#5b3bb5;border:3px solid var(--k);box-shadow:0 3px 0 var(--k2);font-size:14px}
   .fmt-steps em{font-style:normal;color:var(--gold);font-size:20px}
+  /* 全班打王 */
+  .boss-box{position:relative;display:flex;align-items:center;gap:14px;margin:10px 0;padding:10px 16px;background:rgba(20,7,48,.6);border:3px solid var(--k);border-radius:18px;box-shadow:0 4px 0 var(--k2)}
+  .boss-box[hidden]{display:none}
+  .boss{width:84px;height:77px;flex:none;filter:drop-shadow(0 5px 0 rgba(20,7,48,.6))}
+  .boss.hit{animation:bosshit .6s}.boss.miss{animation:bossdodge .5s}
+  .boss.dead{filter:grayscale(.7) drop-shadow(0 5px 0 rgba(20,7,48,.6));transform:rotate(14deg) scale(.92);transition:transform .6s}
+  @keyframes bosshit{0%{filter:brightness(2.6) drop-shadow(0 0 12px #ff3355)}15%{transform:translateX(-10px) rotate(-6deg)}30%{transform:translateX(10px) rotate(6deg)}45%{transform:translateX(-7px)}60%{transform:translateX(7px)}100%{transform:none}}
+  @keyframes bossdodge{40%{transform:translateX(14px) skewX(-8deg)}}
+  .boss-info{flex:1;min-width:0}
+  .boss-name{font-size:18px;font-weight:900;margin-bottom:6px;color:#fff;text-shadow:0 2px 0 var(--k)}.boss-name b{color:var(--gold);float:right}
+  .boss-hp{position:relative;height:26px;border:3px solid var(--k);border-radius:99px;background:#140730;overflow:hidden}
+  .boss-hp i,.boss-hp u{position:absolute;left:0;top:0;bottom:0;border-radius:99px;text-decoration:none}
+  .boss-hp i{background:linear-gradient(180deg,#ff7a95,#e8203f);box-shadow:inset 0 5px 0 rgba(255,255,255,.3);transition:width .8s cubic-bezier(.2,.9,.3,1);z-index:2}
+  .boss-hp u{background:#ffd23f;transition:width 1.6s .5s ease-out;z-index:1}
+  .boss-dmg{position:absolute;right:22px;top:-6px;font-size:40px;font-weight:900;color:#ffe066;-webkit-text-stroke:6px var(--k);paint-order:stroke fill;opacity:0;pointer-events:none}
+  .boss-dmg.show{animation:dmgup 1.3s ease-out forwards}
+  @keyframes dmgup{0%{opacity:0;transform:translateY(20px) scale(.5)}25%{opacity:1;transform:translateY(-8px) scale(1.25)}100%{opacity:0;transform:translateY(-38px) scale(1)}}
+  .boss-box.stage{display:block;position:relative;padding:0;overflow:hidden;height:290px;background:radial-gradient(circle at 50% 72%,#5a34b8,#1b0a3c 72%)}
+  .boss3d{position:absolute;inset:0}
+  .boss-hud{position:absolute;left:16px;right:16px;top:12px;z-index:3}
+  .boss-cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 0 var(--k);z-index:3}
+  .boss-box.stage .boss-dmg{right:auto;left:55%;top:36%;font-size:76px;z-index:4}
+  .boss-note{position:absolute;left:14px;bottom:3px;font-size:12px;font-weight:900;color:#ffb3c1}
+  /* MMORPG 首領名牌 / 吟唱條 */
+  .boss-box.stage{background:radial-gradient(ellipse at 50% 88%,#6a1a2a,#12061f 72%);border-color:#000;box-shadow:0 0 0 3px #7a5a2a,0 6px 0 var(--k2)}
+  .boss-box.stage.qmode{height:250px}
+  .np{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .np .lv{background:linear-gradient(180deg,#ffe35c,#e09a00);color:#2a1400;padding:1px 8px;border-radius:5px;font-size:13px;font-weight:900}
+  .np b{font-size:18px;color:#ffe9a8;text-shadow:0 2px 0 #000;letter-spacing:.06em}
+  .np em{font-style:normal;font-size:11px;color:#ff9a9a;border:1px solid #ff7a7a;padding:0 6px;border-radius:4px}
+  .np strong{margin-left:auto;color:#fff;text-shadow:0 2px 0 #000}
+  .boss-box.stage .boss-hp{height:20px;border:2px solid #000;border-radius:4px;background:#1a0a10}
+  .boss-box.stage .boss-hp i{border-radius:2px;background:linear-gradient(180deg,#ff6a5a,#b0121c);box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
+  .boss-box.stage .boss-hp u{border-radius:2px}
+  .boss-box.stage .boss-hp::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,transparent calc(33.3% - 1px),#000 calc(33.3% - 1px),#000 calc(33.3% + 1px),transparent calc(33.3% + 1px),transparent calc(66.6% - 1px),#000 calc(66.6% - 1px),#000 calc(66.6% + 1px),transparent calc(66.6% + 1px))}
+  .cast{position:relative;height:16px;margin-top:6px;border:2px solid #000;border-radius:4px;background:rgba(0,0,0,.65);overflow:hidden}
+  .cast i{display:block;height:100%;width:0;background:linear-gradient(180deg,#ffe35c,#ff9d00)}
+  .cast span{position:absolute;inset:0;text-align:center;font-size:12px;line-height:16px;font-weight:900;color:#fff;text-shadow:0 1px 0 #000}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 <div id="lobbyBg" aria-hidden="true"><div class="lb-rays"></div><div class="lb-glow"></div><div class="intro-floats" id="lobbyFloats"></div></div>
@@ -666,6 +705,7 @@
         <label class="tog"><input type="checkbox" id="optMusic" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-music"/></svg> 背景音樂</span><small>點一下畫面即開始播放</small></span></label>
         <label class="tog"><input type="checkbox" id="optAutoNext" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-skip"/></svg> 自動下一關</span><small>公布答案 5 秒後自動前進</small></span></label>
         <label class="tog"><input type="checkbox" id="optShowCam"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-camera"/></svg> 顯示鏡頭畫面</span><small>測試用，正式對戰不用開</small></span></label>
+        <label class="tog"><input type="checkbox" id="optBoss"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-trophy"/></svg> 全班打王</span><small>全班合力打倒魔王，答對越多越快越痛</small></span></label>
         <label class="tog"><input type="checkbox" id="optTeam"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-users"/></svg> 隊伍戰</span><small>一張戰牌代表一隊，沿用同一批卡片</small></span></label>
       </div>
       <div class="vol-row"><svg class="ic"><use href="#i-vol"/></svg><input type="range" id="musicVol" min="0" max="100" value="40"><span class="muted" id="musicStatus">音量</span></div>
@@ -756,6 +796,7 @@ answer 只能填 A、B、C、D 其中一個字母。</textarea>
 
     <div id="phase-question" hidden>
 <div class="q-main">
+<div class="boss-box" id="bossBoxQ" hidden></div>
       <div class="timer" id="timer">15</div>
       <div class="big-q" id="questionText"></div>
       <div class="q-image-wrap" id="questionImageWrap" hidden>
@@ -791,6 +832,7 @@ answer 只能填 A、B、C、D 其中一個字母。</textarea>
 
     <div id="phase-result" hidden>
       <h2 id="resultTitle">結果</h2>
+      <div class="boss-box" id="bossBoxR" hidden></div>
       <div class="opts" id="resultOpts"></div>
       <div id="comboBox"></div>
       <div class="row" style="margin:12px 0">
@@ -1056,6 +1098,8 @@ let roster = {};
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nameOf = seat => roster[seat] || "";
 var allDoneLock = false;
+var bossOn = (function(){try{return localStorage.getItem("classroomBoss")==="1"}catch(e){return false}})();
+var bossNote = "", bossInfo = {ok:0,n:0}, bossHp = 100, bossFrom = 100, bossPlayers = new Set();
 var teamMode = (function(){try{return localStorage.getItem("classroomTeam")==="1"}catch(e){return false}})();
 const seatLabel = seat => teamMode ? (nameOf(seat) ? `隊伍 ${seat}　${esc(nameOf(seat))}` : `隊伍 ${seat}`) : nameOf(seat) ? `${seat} 號 ${esc(nameOf(seat))}` : `座號 ${seat}`;
 function parseRoster(text){
@@ -1639,7 +1683,7 @@ function applyCamVisibility(){
 function showQuestion(){
   const item=QUESTIONS[qIndex]; if(!item){ showRank(true); return; }
   clearInterval(readTimerId); clearInterval(timerId);
-  roundData = {}; answering = false; livePrev = new Set(); allDoneLock = false;
+  roundData = {}; answering = false; livePrev = new Set(); allDoneLock = false; renderBoss($("#bossBoxQ"),bossHp,bossHp);
   updateScanLive(); updateDetectCount(); renderProgress(); setPhase("question");
   fillSimSeats();
   $("#questionText").textContent=item.q;
@@ -1706,6 +1750,7 @@ function revealOptions(){
   $("#btnFinishEarly").textContent = "提前結算";
   remain = questionDurationSec;
   questionStartedAt = performance.now();
+  bossCast(questionDurationSec);
   $("#timer").textContent = remain; $("#timer").classList.remove("hot");
   clearInterval(timerId);
   timerId = setInterval(()=>{
@@ -1734,10 +1779,17 @@ function gradeRound(){
   });
   gained.sort((a,b)=>a.t-b.t);
   const okSet=new Set(gained.map(g=>g.seat));
+  bossFrom = bossHp; bossInfo = { ok: gained.length, n: 0 };
+  if(bossOn){
+    Object.keys(roundData).forEach(k=>{ if(roundData[k].answer) bossPlayers.add(+k); });
+    const eff = gained.reduce((a,g)=>a+g.pts,0) / (Math.max(1,bossPlayers.size)*1000);
+    bossInfo.n = bossPlayers.size;
+    bossHp = Math.max(0, bossHp - Math.min(bossHp, eff / (Math.max(1,QUESTIONS.length)*0.45) * 100));
+  }
   Object.keys(scores).forEach(k=>{ const c=scores[k]; c.combo = okSet.has(+k) ? (c.combo||0)+1 : 0; });
   setPhase("result");
   stopCamera();
-  $("#resultTitle").textContent="鎖定答案…"; $("#comboBox").innerHTML="";
+  $("#resultTitle").textContent="鎖定答案…"; $("#comboBox").innerHTML=""; renderBoss($("#bossBoxR"),bossFrom,bossFrom);
   const counts = {A:0,B:0,C:0,D:0};
   Object.values(roundData).forEach(d=>{ if(d.answer && counts[d.answer]!=null) counts[d.answer]++; });
   $("#resultOpts").innerHTML=item.options.map((t,i)=>{
@@ -1748,6 +1800,8 @@ function gradeRound(){
     if(phase!=="result") return;
     $("#resultTitle").textContent=`正確答案：${correctLetter}　${item.options[item.answer]}`;
     $$("#resultOpts .opt").forEach((o,i)=>o.classList.add(LETTERS[i]===correctLetter?"correct":"wrong"));
+    renderBoss($("#bossBoxR"),bossFrom,bossHp);
+    if(bossOn && bossFrom>0 && bossHp<=0) setTimeout(()=>showBanner("魔王倒下！"),900);
     $("#comboBox").innerHTML = Object.keys(scores).map(Number).filter(k=>scores[k].combo>=2)
       .sort((a,b)=>scores[b].combo-scores[a].combo).slice(0,6).map(k=>{ const n=scores[k].combo;
         return `<span class="combo lv${n>=6?6:n>=4?4:2}" style="--fs:${Math.min(56,22+n*5)}px"><svg class="flame" viewBox="0 0 24 24"><path d="M12 1c1.5 4-4 6-4 11a4 4 0 0 0 8 0c0-2-.8-3.4-1.6-4.6C16.5 9 19 11.5 19 15a7 7 0 0 1-14 0C5 8.5 10 6.5 12 1z" fill="url(#gdGold)" stroke="#1b0a3c" stroke-width="1.6" stroke-linejoin="round"/></svg>${seatLabel(k)} <b>${n} 連擊</b></span>`; }).join("");
@@ -1762,7 +1816,7 @@ function showBoard(final=false){
   $("#boardBody").innerHTML=rows.map((r,i)=>`<tr class="${i<3?"rank-"+(i+1):""}"><td>${i+1}</td><td>${r.seat}</td><td>${nameOf(r.seat) ? esc(nameOf(r.seat)) : "—"}</td><td>${r.score}</td><td>${r.correct}</td></tr>`).join("");
 }
 
-$("#btnStart").onclick=()=>{ scores={}; ensureScores(); qIndex=0; showIntro(); };
+$("#btnStart").onclick=()=>{ bossHp=100; bossFrom=100; bossPlayers=new Set(); scores={}; ensureScores(); qIndex=0; showIntro(); };
 $("#btnResetScores").onclick=()=>{ scores={}; ensureScores(); alert("分數已清空"); };
 $("#btnFinishEarly").onclick=()=>{ if(!answering){ revealOptions(); return; } clearInterval(timerId); gradeRound(); };
 $("#btnClearScan").onclick=()=>{ roundData={}; updateScanLive(); updateDetectCount(); };
@@ -2182,6 +2236,7 @@ function showRank(final=false){
   const top = cur.arr.slice(0,5);
   clearRankFx();
   $("#rankSub").textContent = final ? `全部 ${QUESTIONS.length} 關結算` : `第 ${qIndex+1} / ${QUESTIONS.length} 關結算`;
+  if(bossOn) $("#rankSub").textContent += bossHp<=0 ? "　／　魔王已被全班擊倒！" : `　／　魔王剩餘 ${Math.ceil(bossHp)}%`;
   const list = $("#rankList");
   list.classList.remove("swap"); list.style.height = "";
   const medal = i => `<span class="medal m${i+1}">${i+1}</span>`;
@@ -2297,6 +2352,123 @@ $$(".stepper").forEach(st=>{
 $("#btnEndGame").onclick = ()=>{ $("#endModal").hidden = false; };
 $("#btnEndCancel").onclick = ()=>{ $("#endModal").hidden = true; };
 $("#btnEndOk").onclick = ()=>{ $("#endModal").hidden = true; $("#btnNewGame").click(); };
+// 3D 世界首領（three.js）
+let _b3=null;
+function makeBoss3D(){
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const S=new THREE.Scene(), C=new THREE.PerspectiveCamera(36,2,.1,60); C.position.set(0,2.7,11.5); C.lookAt(0,2.6,0);
+  S.add(new THREE.AmbientLight(0x7a6aaa,.9));
+  const key=new THREE.DirectionalLight(0xffd9a0,1.2); key.position.set(3,6,5); S.add(key);
+  const rimL=new THREE.PointLight(0xff4a2a,1.8,18); rimL.position.set(-4,2,-3); S.add(rimL);
+  const eyeL=new THREE.PointLight(0xffcc33,1.4,7); eyeL.position.set(0,4,2); S.add(eyeL);
+  const M=(c,e=0,r=.55)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.25,flatShading:true,emissive:e,emissiveIntensity:e?1:0,side:THREE.DoubleSide});
+  const B=(c,add)=>new THREE.MeshBasicMaterial({color:c,transparent:!!add,opacity:add||1,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:!add,side:THREE.DoubleSide});
+  const G=new THREE.Group(); S.add(G);
+  const torsoM=M(0x4a1a3a); const torso=new THREE.Mesh(new THREE.SphereGeometry(1.5,16,12),torsoM); torso.scale.set(1,1.3,.9); torso.position.y=2; G.add(torso);
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.4,1),B(0xff8a2a)); core.position.set(0,2.1,1.2); G.add(core);
+  const head=new THREE.Group(); head.position.set(0,4,.3); G.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(.85,14,10),M(0x5a2040)));
+  const sn=new THREE.Mesh(new THREE.BoxGeometry(.8,.55,.9),M(0x6a2848)); sn.position.set(0,-.25,.7); head.add(sn);
+  const eyes=[-1,1].map(x=>{ const e=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),B(0xffe14a)); e.position.set(x*.38,.15,.72); e.scale.set(1.3,.7,1); e.rotation.z=-x*.3; head.add(e); return e; });
+  const hornM=M(0x241a2c,0x331100);
+  [-1,1].forEach(x=>{
+    const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(x*.5,.5,-.1),new THREE.Vector3(x*1.0,1.0,-.3),new THREE.Vector3(x*1.3,1.9,-.2),new THREE.Vector3(x*.9,2.6,.1)]);
+    head.add(new THREE.Mesh(new THREE.TubeGeometry(cv,14,.15,6,false),hornM));
+    [[-1.1,0],[0.9,.5]].forEach(([y,z],i)=>0);
+    const sp=new THREE.Mesh(new THREE.ConeGeometry(.28,.8,5),M(0x3a2a44)); sp.position.set(x*1.7,2.6,0); sp.rotation.z=-x*.7; G.add(sp); sp.position.set(x*1.55,3.3,-.2); sp.scale.set(1.4,1.4,1.4);
+  });
+  [-1,1].forEach(x=>{
+    const arm=new THREE.Mesh(new THREE.CylinderGeometry(.3,.22,1.7,7),M(0x5a2040)); arm.position.set(x*1.7,1.7,.4); arm.rotation.z=x*.35; G.add(arm);
+    const fist=new THREE.Mesh(new THREE.DodecahedronGeometry(.4),M(0x7a2a2a)); fist.position.set(x*2.1,.85,.7); G.add(fist);
+    const sh=new THREE.Mesh(new THREE.ConeGeometry(.35,.9,5),hornM); sh.position.set(x*1.45,2.9,0); sh.rotation.z=-x*.9; G.add(sh);
+  });
+  const ws=new THREE.Shape(); ws.moveTo(0,0); ws.lineTo(2.6,1.9); ws.lineTo(3.9,.6); ws.lineTo(3.2,-.3); ws.lineTo(2.4,-.1); ws.lineTo(1.8,-1.4); ws.lineTo(.9,-.5); ws.closePath();
+  const wg=new THREE.ExtrudeGeometry(ws,{depth:.08,bevelEnabled:false});
+  const wings=[-1,1].map(x=>{ const g=new THREE.Group(); g.position.set(x*.9,2.9,-.5); const m=new THREE.Mesh(wg,M(0x8a2030,0x2a0606)); m.scale.x=x; g.add(m); G.add(g); return g; });
+  const circ=new THREE.Group(); circ.rotation.x=-Math.PI/2; circ.position.y=.03; S.add(circ);
+  const ringA=new THREE.Mesh(new THREE.RingGeometry(3.3,3.45,64),B(0xff8a2a,.9)), ringB=new THREE.Mesh(new THREE.RingGeometry(2.5,2.56,64),B(0xffd23f,.8));
+  const tri1=new THREE.Mesh(new THREE.RingGeometry(2.45,2.55,3),B(0xff5a2a,.9)), tri2=new THREE.Mesh(new THREE.RingGeometry(2.45,2.55,3),B(0xff5a2a,.9)); tri2.rotation.z=Math.PI;
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(3.4,48),B(0x5a1020,.45));
+  [disc,ringA,ringB,tri1,tri2].forEach(m=>circ.add(m));
+  const crys=[0,1,2,3,4].map(i=>{ const c=new THREE.Mesh(new THREE.OctahedronGeometry(.32),B(0xc06aff)); S.add(c); return c; });
+  const N=90, pa=new Float32Array(N*3), sp=new Float32Array(N);
+  for(let i=0;i<N;i++){ const a=Math.random()*6.28,r=Math.random()*3.3; pa[i*3]=Math.cos(a)*r; pa[i*3+1]=Math.random()*6; pa[i*3+2]=Math.sin(a)*r; sp[i]=.4+Math.random()*.8; }
+  const pg=new THREE.BufferGeometry(); pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
+  const emb=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffa040,size:.09,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})); S.add(emb);
+  const wave=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),B(0xffe9a0,.9)); wave.rotation.x=-Math.PI/2; wave.position.y=.1; wave.visible=false; S.add(wave);
+  const st={hit:0,dmg:false,dead:false,wv:0,q:false}; let raf=0,host=null,last=0;
+  function frame(ts){
+    if(!host||!host.isConnected||host.closest("[hidden]")){ raf=0; return; }
+    raf=requestAnimationFrame(frame);
+    if(st.q && ts-last<33) return; last=ts;
+    const t=ts/1000, br=Math.sin(t*1.6);
+    circ.children.forEach((m,i)=>{ if(i>0) m.rotation.z+=(i%2?.004:-.006); });
+    crys.forEach((c,i)=>{ const a=t*.8+i*1.2566; c.position.set(Math.cos(a)*3.1,1.8+Math.sin(t*1.5+i)*.35,Math.sin(a)*3.1); c.rotation.y=t*2; });
+    const p=pg.attributes.position; for(let i=0;i<N;i++){ let y=p.array[i*3+1]+sp[i]*.02; if(y>6) y=0; p.array[i*3+1]=y; } p.needsUpdate=true;
+    if(st.dead){
+      G.rotation.x+=(-.45-G.rotation.x)*.05; G.position.y+=(-.5-G.position.y)*.05; head.rotation.x+=(.5-head.rotation.x)*.05;
+      wings.forEach((w,i)=>w.rotation.z+=((i?-1:1)*-.9-w.rotation.z)*.05); core.scale.setScalar(.3); eyes.forEach(e=>e.visible=false); eyeL.intensity=0; torsoM.emissive.setRGB(0,0,0);
+    }else{
+      G.position.y=br*.08; torso.scale.y=1.3+br*.03; head.rotation.x=Math.sin(t*1.1)*.08; head.rotation.y=Math.sin(t*.7)*.25; G.rotation.x=0;
+      wings.forEach((w,i)=>{ const f=Math.sin(t*2.2)*.35; w.rotation.z=(i?-1:1)*(.25+f)*-1; w.rotation.y=(i?-1:1)*.25; });
+      core.scale.setScalar(1+Math.sin(t*(st.q?4:2.5))*.18); eyes.forEach(e=>e.visible=true); eyeL.intensity=1.2+Math.sin(t*3)*.4;
+    }
+    if(st.hit>0){ const k=st.hit; st.hit=Math.max(0,st.hit-.02); G.position.x=Math.sin(t*80)*.3*k; G.position.z=-.5*k; torsoM.emissive.setRGB(k*.9,k*.15,k*.1); torsoM.emissiveIntensity=1; }
+    else{ G.position.x=0; G.position.z=0; if(!st.dead) torsoM.emissive.setRGB(0,0,0); }
+    if(st.wv>0){ wave.visible=true; st.wv=Math.max(0,st.wv-.025); const k=1-st.wv; wave.scale.setScalar(1+k*4); wave.material.opacity=st.wv*.9; } else wave.visible=false;
+    R.render(S,C);
+  }
+  return { mount(h,dead,hit,dmg,q){
+    host=h; st.q=!!q; R.setPixelRatio(q?1:Math.min(devicePixelRatio||1,2)); h.appendChild(R.domElement); R.domElement.style.cssText="width:100%;height:100%;display:block";
+    const w=h.clientWidth||600, ht=h.clientHeight||260; R.setSize(w,ht,false); C.aspect=w/ht; C.updateProjectionMatrix();
+    st.dead=dead; st.hit=hit?1:0; st.dmg=dmg; st.wv=hit&&dmg?1:0;
+    if(!raf) raf=requestAnimationFrame(frame);
+  }};
+}
+function bossCast(sec){
+  const i=document.querySelector("#bossBoxQ .cast i"), l=document.querySelector("#bossBoxQ .cast span"); if(!i) return;
+  i.style.transition="none"; i.style.width="0%"; void i.offsetWidth; i.style.transition=`width ${sec}s linear`; i.style.width="100%"; if(l) l.textContent="吟唱：毀滅吐息";
+}
+function renderBoss3D(el,from,to){
+  _b3=_b3||makeBoss3D();
+  const q=el.id==="bossBoxQ", dead=to<=0, dmg=Math.round(from-to), cap=bossInfo.n?`${bossInfo.ok} / ${bossInfo.n} 人答對，全班發動攻擊！`:"";
+  el.className="boss-box stage"+(q?" qmode":"");
+  el.innerHTML=`<div class="boss3d"></div><div class="boss-hud"><div class="np"><span class="lv">Lv.50</span><b>炎魔領主・薩拉卡斯</b><em>世界首領</em><strong>${Math.max(0,Math.ceil(from))}%</strong></div><div class="boss-hp"><u style="width:${from}%"></u><i style="width:${from}%"></i></div>${q?'<div class="cast"><i></i><span>等待吟唱…</span></div>':""}</div><span class="boss-dmg"></span><div class="boss-cap">${!q&&from!==to?cap:""}</div>`;
+  _b3.mount(el.querySelector(".boss3d"), dead&&from===to, from!==to, dmg>0, q);
+  if(from!==to){
+    const i=el.querySelector(".boss-hp i"), u=el.querySelector(".boss-hp u"), n=el.querySelector(".np strong"), d=el.querySelector(".boss-dmg");
+    d.textContent = dmg>0 ? "-"+dmg : "MISS"; d.classList.add("show");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ i.style.width=to+"%"; u.style.width=to+"%"; n.textContent=Math.max(0,Math.ceil(to))+"%"; }));
+    if(dead) setTimeout(()=>{ if(el.isConnected) _b3.mount(el.querySelector(".boss3d"),true,false,false,false); },900);
+  }
+}
+// 全班打王
+function renderBoss(el,from,to){
+  if(!el) return;
+  if(!bossOn){ el.hidden=true; el.innerHTML=""; return; }
+  el.hidden=false;
+  if(el.id==="bossBoxR"||el.id==="bossBoxQ"){
+    bossNote = "";
+    if(window.THREE){ try{ return renderBoss3D(el,from,to); }catch(e){ console.error("3D 魔王失敗",e); bossNote = "3D 魔王啟動失敗（"+(e&&e.message||e)+"），先顯示平面版"; } }
+    else{
+      bossNote = "3D 魔王需要連網載入 three.js，目前先顯示平面版";
+      if(!window._threeTried){ window._threeTried=true; const sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"; document.head.appendChild(sc); }
+    }
+  }
+  el.className="boss-box";
+  const dead = to<=0, dmg = Math.round(from-to);
+  el.innerHTML=`<svg class="boss${dead?" dead":""}" viewBox="0 0 120 110"><path d="M22 34L30 6l16 20M98 34L90 6 74 26" fill="#ffd23f" stroke="#1b0a3c" stroke-width="5" stroke-linejoin="round"/><path d="M10 70c0-30 22-48 50-48s50 18 50 48c0 20-16 32-50 32S10 90 10 70z" fill="#7a4bd6" stroke="#1b0a3c" stroke-width="5" stroke-linejoin="round"/><ellipse cx="60" cy="84" rx="28" ry="14" fill="#a98cff" opacity=".6"/>${dead?'<path d="M32 50l16 16M48 50L32 66M72 50l16 16M88 50L72 66" stroke="#1b0a3c" stroke-width="6" stroke-linecap="round"/>':'<circle cx="42" cy="58" r="13" fill="#fff" stroke="#1b0a3c" stroke-width="4"/><circle cx="78" cy="58" r="13" fill="#fff" stroke="#1b0a3c" stroke-width="4"/><circle cx="45" cy="60" r="6" fill="#e8203f"/><circle cx="75" cy="60" r="6" fill="#e8203f"/>'}<path d="M38 88q22 14 44 0" fill="#fff" stroke="#1b0a3c" stroke-width="4" stroke-linejoin="round"/></svg>
+  <div class="boss-info"><div class="boss-name">史萊姆魔王　<b>${Math.max(0,Math.ceil(from))}%</b></div><div class="boss-hp"><u style="width:${from}%"></u><i style="width:${from}%"></i></div></div><span class="boss-dmg"></span>`;
+  if(from!==to){
+    const i=el.querySelector(".boss-hp i"), u=el.querySelector(".boss-hp u"), b=el.querySelector(".boss"), n=el.querySelector(".boss-name b"), d=el.querySelector(".boss-dmg");
+    d.textContent = dmg>0 ? "-"+dmg : "MISS"; d.classList.add("show");
+    b.classList.add(dmg>0?"hit":"miss");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ i.style.width=to+"%"; u.style.width=to+"%"; n.textContent=Math.max(0,Math.ceil(to))+"%"; }));
+  }
+  if(bossNote && el.id==="bossBoxR") el.insertAdjacentHTML("beforeend",`<div class="boss-note">${bossNote}</div>`);
+}
+$("#optBoss").checked = bossOn;
+$("#optBoss").onchange = e => { bossOn=e.target.checked; try{ localStorage.setItem("classroomBoss", bossOn?"1":"0"); }catch(_){} };
 // AI 出題助手：複製提示詞、貼上匯入
 $("#btnAiCopy").onclick = async () => {
   const t=$("#aiPrompt"), b=$("#btnAiCopy");
