@@ -552,6 +552,7 @@
   .vol-row input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--k)}
   .music-float{width:54px;height:54px;background:linear-gradient(180deg,#fff06b,#ff9d00)!important;color:#4a2200;box-shadow:0 5px 0 #8a4a00!important}
   .music-float .ic{width:26px;height:26px;stroke-width:3}
+  .team-only{display:none}body.team-mode .team-only{display:list-item}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 </head>
@@ -595,7 +596,7 @@
     <div class="hud">
       <span class="hud-q" id="qProgress"><i>LV</i><b>0</b><em>/ 0</em></span>
       <span class="hud-state" id="phaseLabel" data-phase="lobby">準備中</span>
-      <span class="hud-count" id="detectBox"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg><b id="detectCount">0</b><small>人出牌</small></span>
+      <span class="hud-count" id="detectBox"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg><b id="detectCount">0</b><small data-p="人出牌" data-t="隊出牌">人出牌</small></span>
     </div>
     <div class="bar"><i id="qBar"></i></div>
 
@@ -612,13 +613,14 @@
           <div class="stepper" data-step="5"><button type="button">−</button><input type="number" id="qSeconds" value="15" min="5" max="60"><button type="button">+</button></div></div>
         <div class="stepper-card"><span class="sl">備戰時間（秒）</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="readSeconds" value="5" min="0" max="30"><button type="button">+</button></div></div>
-        <div class="stepper-card"><span class="sl">玩家人數上限</span>
+        <div class="stepper-card"><span class="sl" data-p="玩家人數上限" data-t="隊伍數">玩家人數上限</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="seatMax" value="50" min="1" max="50"><button type="button">+</button></div></div>
       </div>
       <div class="toggles">
         <label class="tog"><input type="checkbox" id="optMusic" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-music"/></svg> 背景音樂</span><small>點一下畫面即開始播放</small></span></label>
         <label class="tog"><input type="checkbox" id="optAutoNext" checked><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-skip"/></svg> 自動下一關</span><small>公布答案 5 秒後自動前進</small></span></label>
         <label class="tog"><input type="checkbox" id="optShowCam"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-camera"/></svg> 顯示鏡頭畫面</span><small>測試用，正式對戰不用開</small></span></label>
+        <label class="tog"><input type="checkbox" id="optTeam"><i class="sw"></i><span class="tt"><span><svg class="ic"><use href="#i-users"/></svg> 隊伍戰</span><small>一張戰牌代表一隊，沿用同一批卡片</small></span></label>
       </div>
       <div class="vol-row"><svg class="ic"><use href="#i-vol"/></svg><input type="range" id="musicVol" min="0" max="100" value="40"><span class="muted" id="musicStatus">音量</span></div>
 
@@ -638,9 +640,9 @@
         </div>
       </details>
       <details class="gcard">
-        <summary><svg class="ic"><use href="#i-users"/></svg> 玩家名單 <span class="pill" id="rosterStatus">尚未上傳（顯示座號）</span></summary>
+        <summary><svg class="ic"><use href="#i-users"/></svg> <span data-p="玩家名單" data-t="戰隊名單">玩家名單</span> <span class="pill" id="rosterStatus">尚未上傳（顯示座號）</span></summary>
         <div class="gbody">
-          <p class="muted">每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。</p>
+          <p class="muted" data-p="每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。" data-t="每行「隊伍號,隊名」，或只放隊名（一行一隊，依序為 1、2、3…）。上傳後，排名、出牌狀況和戰牌都會顯示隊名。">每行「座號,姓名」，或只放姓名（一行一人，依序為 1、2、3…）。上傳後，排名、出牌狀況和座號卡都會顯示姓名。</p>
           <p class="muted" id="rosterNote" style="color:#ffe066"></p>
           <div class="row">
             <label class="filebtn">選擇名單檔<input type="file" id="rosterFile" accept=".csv,.txt,.json,text/csv,text/plain,application/json"></label>
@@ -693,9 +695,9 @@
     </div>
 
     <div id="phase-board" hidden>
-      <h2><svg class="ic"><use href="#i-trophy"/></svg> 英雄榜</h2>
+      <h2><svg class="ic"><use href="#i-trophy"/></svg> <span data-p="英雄榜" data-t="戰隊榜">英雄榜</span></h2>
       <table>
-        <thead><tr><th>#</th><th>座號</th><th>姓名</th><th>分數</th><th>答對</th></tr></thead>
+        <thead><tr><th>#</th><th data-p="座號" data-t="隊伍">座號</th><th data-p="姓名" data-t="隊名">姓名</th><th>分數</th><th>答對</th></tr></thead>
         <tbody id="boardBody"></tbody>
       </table>
       <div class="row" style="margin-top:14px">
@@ -740,12 +742,12 @@
 
   <section class="panel" id="tab-cards">
     <div class="no-print">
-      <h3 class="sec" style="margin-top:0"><svg class="ic"><use href="#i-card"/></svg> 座號卡設定</h3>
+      <h3 class="sec" style="margin-top:0"><svg class="ic"><use href="#i-card"/></svg> <span data-p="座號卡設定" data-t="隊伍卡設定">座號卡設定</span></h3>
       <div class="cards-setup">
-        <div class="stepper-card"><span class="sl">玩家人數上限</span>
+        <div class="stepper-card"><span class="sl" data-p="玩家人數上限" data-t="隊伍數">玩家人數上限</span>
           <div class="stepper" data-step="1"><button type="button">−</button><input type="number" id="printMax" value="50" min="1" max="50"><button type="button">+</button></div></div>
         <div class="compass-card">
-          <div class="compass"><span class="cA">A</span><span class="cB">B</span><span class="cC">C</span><span class="cD">D</span><i>座號</i></div>
+          <div class="compass"><span class="cA">A</span><span class="cB">B</span><span class="cC">C</span><span class="cD">D</span><i data-p="座號" data-t="隊伍">座號</i></div>
           <p><b>舉牌方向</b><br>把要選的字母<strong>轉到最上面</strong>，再面向鏡頭舉起。</p>
         </div>
       </div>
@@ -784,7 +786,7 @@
   <section class="panel" id="tab-help">
     <h2>戰鬥攻略</h2>
     <ol class="howto">
-      <li><b>領取戰牌</b><span>每位同學一張專屬座號卡，上面的號碼就是自己的座號。</span></li>
+      <li><b>領取戰牌</b><span data-p="每位同學一張專屬座號卡，上面的號碼就是自己的座號。" data-t="每隊一張專屬戰牌，上面的號碼就是自己隊伍的號碼。">每位同學一張專屬座號卡，上面的號碼就是自己的座號。</span></li>
       <li><b>先讀題</b><span>題目出現後會先讀題幾秒，這時還看不到選項，也不會收答案。</span></li>
       <li><b>選項出現，開始倒數</b><span>A、B、C、D 四個選項出現後，答題倒數才開始。</span></li>
       <li><b>轉卡舉牌</b><span>把想選的字母轉到卡片的最上方，面向鏡頭舉起來：上 A、左 B、下 C、右 D。從 A 開始，每順時針轉 90°，就換成下一個選項。</span></li>
@@ -797,7 +799,8 @@
     <ul class="howto-tips">
       <li>卡片舉穩、舉高，面向鏡頭，不要被手指或頭擋住。</li>
       <li>不要傾斜太多，也避免卡片反光。</li>
-      <li>看到自己的座號格亮起綠色打勾，就代表已經作答成功。</li>
+      <li data-p="看到自己的座號格亮起綠色打勾，就代表已經作答成功。" data-t="看到自己隊伍的格子亮起綠色打勾，就代表已經作答成功。">看到自己的座號格亮起綠色打勾，就代表已經作答成功。</li>
+<li class="team-only">全隊先討論，再由一位隊員轉牌舉牌；答案以舉出的那張牌為準。</li>
     </ul>
   </section>
 </div>
@@ -946,7 +949,8 @@ const ico = (n,c="") => `<svg class="ic ${c}" aria-hidden="true"><use href="#i-$
 let roster = {};
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nameOf = seat => roster[seat] || "";
-const seatLabel = seat => nameOf(seat) ? `${seat} 號 ${esc(nameOf(seat))}` : `座號 ${seat}`;
+var teamMode = (function(){try{return localStorage.getItem("classroomTeam")==="1"}catch(e){return false}})();
+const seatLabel = seat => teamMode ? (nameOf(seat) ? `隊伍 ${seat}　${esc(nameOf(seat))}` : `隊伍 ${seat}`) : nameOf(seat) ? `${seat} 號 ${esc(nameOf(seat))}` : `座號 ${seat}`;
 function parseRoster(text){
   text = text.replace(/^\uFEFF/,"").trim();
   const out = {};
@@ -987,13 +991,13 @@ function applyRoster(obj, persist=true){
   if(st){
     const n = Object.keys(roster).length;
     const note = $("#rosterNote");
-    if(!n){ st.textContent = "尚未上傳（顯示座號）"; st.style.color = ""; if(note) note.textContent = ""; }
+    if(!n){ st.textContent = teamMode ? "尚未上傳（顯示隊伍號）" : "尚未上傳（顯示座號）"; st.style.color = ""; if(note) note.textContent = ""; }
     else{
       const max = Math.max(1, Math.min(50, +$("#seatMax").value||50));
       const missing = []; for(let i=1;i<=max;i++) if(!roster[i]) missing.push(i);
       st.textContent = `已載入 ${n} 位`;
-      if(note) note.textContent = (dropped ? `座號超過 50 的 ${dropped} 筆已略過。` : "") +
-        (missing.length ? `座號 ${missing.slice(0,8).join("、")}${missing.length>8?" 等":""} 沒有姓名，會顯示座號。` : "");
+      if(note) note.textContent = (dropped ? `${teamMode?"隊伍":"座號"}超過 50 的 ${dropped} 筆已略過。` : "") +
+        (missing.length ? `${teamMode?"隊伍":"座號"} ${missing.slice(0,8).join("、")}${missing.length>8?" 等":""} 沒有${teamMode?"隊名":"姓名"}，會顯示${teamMode?"隊伍號":"座號"}。` : "");
       st.style.color = "#7dff8a";
     }
   }
@@ -1199,7 +1203,7 @@ function drawArucoCard(canvas, id){
     ctx.drawImage(markerCanvas,markerX,markerY,markerSize,markerSize);
   }finally{markerMat.delete();}
   ctx.strokeStyle="#222";ctx.lineWidth=4;ctx.strokeRect(2,2,S-4,S-4);
-  ctx.fillStyle="#111";ctx.font="bold 36px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("座號 "+id+(nameOf(id)?"　"+nameOf(id):""),S/2,S+38,S-40);
+  ctx.fillStyle="#111";ctx.font="bold 36px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((teamMode?"隊伍 ":"座號 ")+id+(nameOf(id)?"　"+nameOf(id):""),S/2,S+38,S-40);
   ctx.font="bold 20px system-ui,sans-serif";ctx.fillStyle="#444";ctx.fillText("把答案字母轉到最上方再舉起",S/2,S+70);
   ctx.font="18px system-ui,sans-serif";ctx.fillStyle="#666";ctx.fillText("上A · 左B · 下C · 右D（順時針轉）",S/2,S+92);
 }
@@ -1236,7 +1240,7 @@ function genCards(){
     grid.appendChild(div);
   }
   const gs=$("#genStatus");
-  if(gs) gs.textContent = "已產生 " + n + " 張（座號 1～" + n + "，每頁 " + layout + " 張）· " + new Date().toLocaleTimeString();
+  if(gs) gs.textContent = "已產生 " + n + " 張（"+(teamMode?"隊伍":"座號")+" 1～" + n + "，每頁 " + layout + " 張）· " + new Date().toLocaleTimeString();
   grid.scrollIntoView({behavior:"smooth", block:"start"});
 }
 $("#btnGenCards").onclick = () => { if(!cvReady) alert("OpenCV.js 尚未載入完成，請稍候或確認網路後重新整理"); genCards(); };
@@ -1414,7 +1418,7 @@ function renderProgress(){
 }
 function fillSimSeats(){
   const sel=$("#simSeat"); if(!sel) return; sel.innerHTML="";
-  for(let i=1;i<=seatMax;i++){ const o=document.createElement("option"); o.value=i; o.textContent=(nameOf(i)? i+" 號 "+nameOf(i) : "座號 "+i); sel.appendChild(o); }
+  for(let i=1;i<=seatMax;i++){ const o=document.createElement("option"); o.value=i; o.textContent=(nameOf(i)? (teamMode?"隊伍 "+i+" ":i+" 號 ")+nameOf(i) : (teamMode?"隊伍 ":"座號 ")+i); sel.appendChild(o); }
   const quick=$("#simQuick"); if(!quick) return; quick.innerHTML="";
   for(let i=1;i<=Math.min(seatMax,24);i++){
     const b=document.createElement("button"); b.type="button"; b.textContent=nameOf(i)? i+" "+nameOf(i) : i;
@@ -1639,7 +1643,7 @@ $("#btnShowBoard").onclick=()=>showBoard(false);
 $("#btnContinue").onclick=()=>{ if(qIndex>=QUESTIONS.length-1) showRank(true); else { qIndex++; showQuestion(); } };
 $("#btnNewGame").onclick=()=>{ clearInterval(readTimerId); clearInterval(timerId); answering=false; stopCamera(); scores={}; ensureScores(); setPhase("lobby"); qIndex=0; setQProgress(0,0); $("#qBar").style.width="0%"; };
 $("#btnExport").onclick=()=>{
-  const rows=[["排名","座號","姓名","分數","答對題數"]];
+  const rows=[["排名",teamMode?"隊伍":"座號",teamMode?"隊名":"姓名","分數","答對題數"]];
   Object.keys(scores).map(Number).map(seat=>({seat,score:scores[seat].score,correct:scores[seat].correct}))
     .sort((a,b)=>b.score-a.score||b.correct-a.correct||a.seat-b.seat)
     .forEach((r,i)=>rows.push([i+1,r.seat,'"'+nameOf(r.seat).replace(/"/g,'""')+'"',r.score,r.correct]));
@@ -1724,7 +1728,7 @@ $("#rosterFile").onchange = async (ev)=>{
 };
 $("#btnRosterClear").onclick = ()=>{ applyRoster({}); };
 $("#btnRosterTemplate").onclick = ()=>{
-  const csv = "\uFEFF座號,姓名\n1,王小明\n2,李小華\n3,陳大同\n";
+  const csv = (teamMode ? "\uFEFF隊伍,隊名\n1,火龍隊\n2,冰霜隊\n3,雷電隊\n" : "\uFEFF座號,姓名\n1,王小明\n2,李小華\n3,陳大同\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   a.download="roster-template.csv"; a.click();
@@ -2158,6 +2162,20 @@ $$(".stepper").forEach(st=>{
 $("#btnEndGame").onclick = ()=>{ $("#endModal").hidden = false; };
 $("#btnEndCancel").onclick = ()=>{ $("#endModal").hidden = true; };
 $("#btnEndOk").onclick = ()=>{ $("#endModal").hidden = true; $("#btnNewGame").click(); };
+// 隊伍戰：一張戰牌 = 一隊，介面用字切換
+function applyTeamUI(){
+  document.body.classList.toggle("team-mode", teamMode);
+  $$("[data-t]").forEach(e=>{ e.textContent = teamMode ? e.dataset.t : e.dataset.p; });
+  const o=$("#optTeam"); if(o) o.checked=teamMode;
+  const rs=$("#rosterStatus"); if(rs && rs.textContent.startsWith("尚未上傳")) rs.textContent = teamMode ? "尚未上傳（顯示隊伍號）" : "尚未上傳（顯示座號）";
+}
+$("#optTeam").onchange = e => {
+  teamMode = e.target.checked;
+  try{ localStorage.setItem("classroomTeam", teamMode?"1":"0"); }catch(_){}
+  applyTeamUI();
+  if($("#cardsGrid").children.length && typeof cvReady!=="undefined" && cvReady) genCards();
+};
+applyTeamUI();
 // 列印時依「每頁張數」分頁，確保每頁剛好 N 張
 (function(){
   const g=()=>document.getElementById("cardsGrid");
