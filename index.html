@@ -442,19 +442,21 @@
       justify-content:center;
       align-content:start;
     }
-    .cards-grid.layout-6{grid-template-columns:repeat(3, 6.2cm)!important}
-    .cards-grid.layout-6 .card-print{width:6.2cm!important}
-    .cards-grid.layout-6 .card-print canvas{width:5.5cm!important;max-width:5.5cm!important;height:auto!important}
-    .cards-grid.layout-4{grid-template-columns:repeat(2, 9cm)!important}
-    .cards-grid.layout-4 .card-print{width:9cm!important}
-    .cards-grid.layout-4 .card-print canvas{width:8.2cm!important;max-width:8.2cm!important;height:auto!important}
-    .cards-grid.layout-2{grid-template-columns:repeat(1, 14cm)!important}
-    .cards-grid.layout-2 .card-print{width:14cm!important}
-    .cards-grid.layout-2 .card-print canvas{width:12.5cm!important;max-width:12.5cm!important;height:auto!important}
-    .cards-grid.layout-1{grid-template-columns:repeat(1, 19cm)!important}
-    .cards-grid.layout-1 .card-print{width:19cm!important}
-    .cards-grid.layout-1 .card-print canvas{width:18.5cm!important;max-width:18.5cm!important;height:auto!important}
-    .cards-grid.layout-1 .card-print{break-after:page;page-break-after:always}
+    @page{size:A4;margin:0.8cm}
+    #printArea{padding:0!important}
+    .cards-grid{display:block!important}
+    .print-page{display:grid;gap:0.4cm;justify-content:center;align-content:center;justify-items:center;height:27.6cm;overflow:hidden;break-after:page;page-break-after:always}
+    .print-page:last-child{break-after:auto;page-break-after:auto}
+    .print-page .card-print{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:auto!important;break-inside:avoid}
+    .print-page .card-print canvas{height:auto!important;max-width:none!important}
+    .print-page.pp-1{grid-template-columns:19cm;grid-template-rows:1fr}
+    .print-page.pp-1 canvas{width:18cm!important}
+    .print-page.pp-2{grid-template-columns:14cm;grid-template-rows:repeat(2,1fr)}
+    .print-page.pp-2 canvas{width:11.4cm!important}
+    .print-page.pp-4{grid-template-columns:repeat(2,9.3cm);grid-template-rows:repeat(2,1fr)}
+    .print-page.pp-4 canvas{width:8.4cm!important}
+    .print-page.pp-6{grid-template-columns:repeat(2,9.3cm);grid-template-rows:repeat(3,1fr)}
+    .print-page.pp-6 canvas{width:6.6cm!important}
     .card-print{
       padding:0.15cm!important;border:0.4pt solid #999!important;
       border-radius:0!important;page-break-inside:avoid;background:#fff!important;color:#000!important;
@@ -751,9 +753,9 @@
       <h3 class="sec">每頁張數</h3>
       <div class="layout-tiles" id="layoutTiles">
         <button type="button" class="lay on" data-v="1"><span class="mini m1"><i></i></span><b>1 張</b><small>最大標記<br>6～10 公尺推薦</small></button>
-        <button type="button" class="lay" data-v="2"><span class="mini m2"><i></i><i></i></span><b>2 張</b><small>中大型標記</small></button>
-        <button type="button" class="lay" data-v="4"><span class="mini m4"><i></i><i></i><i></i><i></i></span><b>4 張</b><small>標記約 8 cm</small></button>
-        <button type="button" class="lay" data-v="6"><span class="mini m6"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6 張</b><small>標記約 5.5 cm</small></button>
+        <button type="button" class="lay" data-v="2"><span class="mini m2"><i></i><i></i></span><b>2 張</b><small>標記約 11 cm</small></button>
+        <button type="button" class="lay" data-v="4"><span class="mini m4"><i></i><i></i><i></i><i></i></span><b>4 張</b><small>標記約 8.4 cm</small></button>
+        <button type="button" class="lay" data-v="6"><span class="mini m6"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6 張</b><small>標記約 6.6 cm</small></button>
       </div>
       <select id="printLayout" hidden>
         <option value="6">6 張</option>
@@ -2156,6 +2158,21 @@ $$(".stepper").forEach(st=>{
 $("#btnEndGame").onclick = ()=>{ $("#endModal").hidden = false; };
 $("#btnEndCancel").onclick = ()=>{ $("#endModal").hidden = true; };
 $("#btnEndOk").onclick = ()=>{ $("#endModal").hidden = true; $("#btnNewGame").click(); };
+// 列印時依「每頁張數」分頁，確保每頁剛好 N 張
+(function(){
+  const g=()=>document.getElementById("cardsGrid");
+  window.addEventListener("beforeprint",()=>{
+    const el=g(); if(!el||el.dataset.paged) return;
+    const m=/layout-(\d)/.exec(el.className), n=+(m?m[1]:document.getElementById("printLayout").value)||1;
+    const cards=[...el.children].filter(c=>c.classList.contains("card-print")); if(!cards.length) return;
+    el._orig=[...el.children]; el.dataset.paged="1"; el.innerHTML="";
+    for(let i=0;i<cards.length;i+=n){ const pg=document.createElement("div"); pg.className="print-page pp-"+n; cards.slice(i,i+n).forEach(c=>pg.appendChild(c)); el.appendChild(pg); }
+  });
+  window.addEventListener("afterprint",()=>{
+    const el=g(); if(!el||!el.dataset.paged) return;
+    el.innerHTML=""; el._orig.forEach(c=>el.appendChild(c)); delete el.dataset.paged;
+  });
+})();
 syncOptUI();
 applyCamVisibility();
 
