@@ -553,6 +553,15 @@
   .music-float{width:54px;height:54px;background:linear-gradient(180deg,#fff06b,#ff9d00)!important;color:#4a2200;box-shadow:0 5px 0 #8a4a00!important}
   .music-float .ic{width:26px;height:26px;stroke-width:3}
   .team-only{display:none}body.team-mode .team-only{display:list-item}
+  /* 作答畫面：題目在左，出牌狀況固定在右，不用往下滑 */
+  .q-side{background:rgba(20,7,48,.55);border:3px solid var(--k);border-radius:18px;box-shadow:0 4px 0 var(--k2);padding:14px;margin-top:14px}
+  .q-side>.sec:first-of-type{margin-top:12px}
+  @media (min-width:900px){
+    #phase-question:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1fr);gap:22px;align-items:start}
+    #phase-question .q-side{position:sticky;top:12px;margin-top:0;max-height:calc(100vh - 24px);overflow:auto}
+    #phase-question .q-main .opts{margin:14px 0}
+  }
+  .wrap{max-width:min(96vw,1440px)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 </head>
@@ -654,6 +663,7 @@
     </div>
 
     <div id="phase-question" hidden>
+<div class="q-main">
       <div class="timer" id="timer">15</div>
       <div class="big-q" id="questionText"></div>
       <div class="q-image-wrap" id="questionImageWrap" hidden>
@@ -665,6 +675,8 @@
         <button type="button" class="ok" id="btnFinishEarly">提前結算</button>
         <button type="button" id="btnClearScan">重新掃描</button>
       </div>
+      </div>
+      <div class="q-side">
       <div class="cam-box">
         <video id="quizVideo" autoplay playsinline webkit-playsinline muted></video>
         <canvas id="quizOverlay"></canvas>
@@ -680,6 +692,7 @@
       </div>
       <div class="sim-grid" id="simQuick"></div>
       </div></details>
+      </div>
     </div>
 
     <div id="phase-scan" hidden></div>
@@ -1490,7 +1503,7 @@ function updateScanLive(){
     return `<div class="lt${isDone?" done":""}${pop?" pop":""}" title="${isDone?"已作答":"尚未作答"}"><span class="n">${s}</span>${nm?`<span class="nm">${esc(nm)}</span>`:""}<span class="ck">✓</span></div>`;
   }).join("");
   livePrev = done;
-  el.innerHTML = `<div class="live-sum"><b>${done.size}</b> / ${seats.length} 人已作答<div class="live-sumbar"><i style="width:${Math.round(done.size/total*100)}%"></i></div></div>`
+  el.innerHTML = `<div class="live-sum"><b>${done.size}</b> / ${seats.length} ${teamMode?"隊":"人"}已出牌<div class="live-sumbar"><i style="width:${Math.round(done.size/total*100)}%"></i></div></div>`
     + `<div class="live-grid${seats.length>30?" compact":""}">${tiles}</div>`;
 }
 function updateDetectCount(){
