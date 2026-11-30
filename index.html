@@ -637,6 +637,10 @@
   .cast{position:relative;height:16px;margin-top:6px;border:2px solid #000;border-radius:4px;background:rgba(0,0,0,.65);overflow:hidden}
   .cast i{display:block;height:100%;width:0;background:linear-gradient(180deg,#ffe35c,#ff9d00)}
   .cast span{position:absolute;inset:0;text-align:center;font-size:12px;line-height:16px;font-weight:900;color:#fff;text-shadow:0 1px 0 #000}
+  .style-tiles{display:flex;gap:10px;margin:12px 0}
+  .sty{flex:1;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .sty small{font-size:12px;opacity:.85}
+  .sty.on{background:linear-gradient(180deg,#fff06b,#ffb300)!important;color:#4a2200;text-shadow:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -907,6 +911,10 @@ answer 只能填 A、B、C、D 其中一個字母。</textarea>
         <button type="button" class="lay" data-v="4"><span class="mini m4"><i></i><i></i><i></i><i></i></span><b>4 張</b><small>標記約 8.4 cm</small></button>
         <button type="button" class="lay" data-v="6"><span class="mini m6"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6 張</b><small>標記約 6.4 cm</small></button>
       </div>
+      <div id="styleTiles" class="style-tiles">
+        <button type="button" class="sty on" data-s="classic"><b>經典</b><small>彩色邊條＋字母</small></button>
+        <button type="button" class="sty" data-s="rune"><b>符文印章</b><small>魔法陣＋火水風土</small></button>
+      </div>
       <select id="printLayout" hidden>
         <option value="6">6 張</option>
         <option value="4">4 張</option>
@@ -1098,6 +1106,7 @@ let roster = {};
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nameOf = seat => roster[seat] || "";
 var allDoneLock = false;
+var cardStyle = (function(){try{return localStorage.getItem("classroomCardStyle")||"classic"}catch(e){return "classic"}})();
 var bossOn = (function(){try{return localStorage.getItem("classroomBoss")==="1"}catch(e){return false}})();
 var bossNote = "", bossInfo = {ok:0,n:0}, bossHp = 100, bossFrom = 100, bossPlayers = new Set();
 var teamMode = (function(){try{return localStorage.getItem("classroomTeam")==="1"}catch(e){return false}})();
@@ -1328,19 +1337,44 @@ $$(".tabs button").forEach(btn => {
   };
 });
 
+function runeBg(ctx,S,H){
+  const g=ctx.createRadialGradient(S/2,S/2,60,S/2,S/2,S*.8); g.addColorStop(0,"#fff8e4"); g.addColorStop(1,"#e8d3a0");
+  ctx.fillStyle=g; ctx.fillRect(0,0,S,S+H); ctx.fillStyle="#f1e3bd"; ctx.fillRect(0,S,S,H);
+  ctx.strokeStyle="#3a2410"; ctx.lineWidth=8; ctx.strokeRect(4,4,S-8,S-8);
+  ctx.strokeStyle="#c8932a"; ctx.lineWidth=3; ctx.strokeRect(14,14,S-28,S-28);
+  ctx.save(); ctx.beginPath(); ctx.rect(18,18,S-36,S-36); ctx.clip(); ctx.strokeStyle="#b07a1c";
+  [335,352].forEach((r,i)=>{ ctx.lineWidth=i?2:4; ctx.beginPath(); ctx.arc(S/2,S/2,r,0,6.2832); ctx.stroke(); });
+  ctx.lineWidth=3; for(let k=0;k<48;k++){ const a=k*Math.PI/24; ctx.beginPath(); ctx.moveTo(S/2+Math.cos(a)*352,S/2+Math.sin(a)*352); ctx.lineTo(S/2+Math.cos(a)*364,S/2+Math.sin(a)*364); ctx.stroke(); }
+  ctx.restore();
+  [[40,40],[S-40,40],[40,S-40],[S-40,S-40]].forEach(([x,y])=>{ ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4); ctx.fillStyle="#3a2410"; ctx.fillRect(-9,-9,18,18); ctx.fillStyle="#ffd23f"; ctx.fillRect(-5,-5,10,10); ctx.restore(); });
+  const sym={A:["#ff6a3a","M12 1c1.5 4-4 6-4 11a4 4 0 0 0 8 0c0-2-.8-3.4-1.6-4.6C16.5 9 19 11.5 19 15a7 7 0 0 1-14 0C5 8.5 10 6.5 12 1z",1],
+    B:["#4fd0e8","M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0C19 11.5 16 8 12 2z",1],
+    C:["#4de08a","M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8",0],
+    D:["#ffb030","M2 19L9 6l4 7 3-4 6 10z",1]};
+  [["A",S/2,58,0],["D",S-58,S/2,Math.PI/2],["C",S/2,S-58,Math.PI],["B",58,S/2,-Math.PI/2]].forEach(([L,x,y,rot])=>{
+    ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+    ctx.beginPath(); ctx.arc(0,0,36,0,6.2832); ctx.fillStyle="#2a1450"; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle="#ffd23f"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0,0,28,0,6.2832); ctx.lineWidth=2; ctx.strokeStyle="rgba(255,210,63,.5)"; ctx.stroke();
+    ctx.scale(1.25,1.25); ctx.translate(-12,-12); const [c,d,f]=sym[L], p=new Path2D(d);
+    if(f){ ctx.fillStyle=c; ctx.fill(p); ctx.lineWidth=1.2; ctx.strokeStyle="#1b0a3c"; ctx.stroke(p); }
+    else{ ctx.lineWidth=2.6; ctx.lineCap="round"; ctx.strokeStyle=c; ctx.stroke(p); }
+    ctx.restore();
+  });
+}
 function drawArucoCard(canvas, id){
   if(!cvReady || !cvDictionary) throw new Error("OpenCV.js 尚未就緒，請稍後再鑄造戰牌");
   if(id<0 || id>=100) throw new Error("DICT_5X5_100 的 ID 範圍為 0～99");
   const c=window.cv, S=640, edge=36, footer=100, markerSize=420;
   canvas.width=S;canvas.height=S+footer;
   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  const rune=cardStyle==="rune"; if(rune) runeBg(ctx,S,footer);
   const bands=[
     {L:"A",color:"#e94560",x:0,y:0,w:S,h:edge,tx:S/2,ty:edge/2,rot:0},
     {L:"D",color:"#f5a623",x:S-edge,y:0,w:edge,h:S,tx:S-edge/2,ty:S/2,rot:Math.PI/2},
     {L:"C",color:"#2bb673",x:0,y:S-edge,w:S,h:edge,tx:S/2,ty:S-edge/2,rot:0},
     {L:"B",color:"#4fb3c4",x:0,y:0,w:edge,h:S,tx:edge/2,ty:S/2,rot:-Math.PI/2}
   ];
-  bands.forEach(b=>{ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.save();ctx.translate(b.tx,b.ty);ctx.rotate(b.rot);ctx.fillStyle="#fff";ctx.font="bold 30px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.L,0,0);ctx.restore();});
+  if(!rune) bands.forEach(b=>{ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h);ctx.save();ctx.translate(b.tx,b.ty);ctx.rotate(b.rot);ctx.fillStyle="#fff";ctx.font="bold 30px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(b.L,0,0);ctx.restore();});
   const markerMat=new c.Mat();
   const markerCanvas=document.createElement("canvas");
   try{
@@ -1349,14 +1383,14 @@ function drawArucoCard(canvas, id){
     else throw new Error("此 OpenCV.js 建置沒有 generateImageMarker；無法確保列印卡與偵測字典一致");
     c.imshow(markerCanvas,markerMat);
     ctx.imageSmoothingEnabled=false;
-    const pad=10, markerX=(S-markerSize)/2, markerY=(S-markerSize)/2;
+    const pad=rune?14:10, markerX=(S-markerSize)/2, markerY=(S-markerSize)/2;
     ctx.fillStyle="#fff";ctx.fillRect(markerX-pad,markerY-pad,markerSize+pad*2,markerSize+pad*2);
     ctx.drawImage(markerCanvas,markerX,markerY,markerSize,markerSize);
   }finally{markerMat.delete();}
-  ctx.strokeStyle="#222";ctx.lineWidth=4;ctx.strokeRect(2,2,S-4,S-4);
+  if(!rune){ctx.strokeStyle="#222";ctx.lineWidth=4;ctx.strokeRect(2,2,S-4,S-4);}
   ctx.fillStyle="#111";ctx.font="bold 36px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText((teamMode?"隊伍 ":"座號 ")+id+(nameOf(id)?"　"+nameOf(id):""),S/2,S+38,S-40);
   ctx.font="bold 20px system-ui,sans-serif";ctx.fillStyle="#444";ctx.fillText("把答案字母轉到最上方再舉起",S/2,S+70);
-  ctx.font="18px system-ui,sans-serif";ctx.fillStyle="#666";ctx.fillText("上A · 左B · 下C · 右D（順時針轉）",S/2,S+92);
+  ctx.font="18px system-ui,sans-serif";ctx.fillStyle="#666";ctx.fillText((rune?"上 火A · 左 水B · 下 風C · 右 土D（順時針轉）":"上A · 左B · 下C · 右D（順時針轉）"),S/2,S+92);
 }
 
 function genCards(){
@@ -2469,6 +2503,15 @@ function renderBoss(el,from,to){
 }
 $("#optBoss").checked = bossOn;
 $("#optBoss").onchange = e => { bossOn=e.target.checked; try{ localStorage.setItem("classroomBoss", bossOn?"1":"0"); }catch(_){} };
+// 戰牌樣式：經典 / 符文印章
+$$("#styleTiles .sty").forEach(b=>{
+  b.classList.toggle("on", b.dataset.s===cardStyle);
+  b.onclick=()=>{
+    cardStyle=b.dataset.s; $$("#styleTiles .sty").forEach(x=>x.classList.toggle("on",x===b));
+    try{ localStorage.setItem("classroomCardStyle",cardStyle); }catch(_){}
+    if($("#cardsGrid").children.length && typeof cvReady!=="undefined" && cvReady) genCards();
+  };
+});
 // AI 出題助手：複製提示詞、貼上匯入
 $("#btnAiCopy").onclick = async () => {
   const t=$("#aiPrompt"), b=$("#btnAiCopy");
