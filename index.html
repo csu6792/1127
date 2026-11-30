@@ -916,6 +916,7 @@ answer 只能填 A、B、C、D 其中一個字母。</textarea>
       <div id="styleTiles" class="style-tiles">
         <button type="button" class="sty on" data-s="classic"><b>經典</b><small>彩色邊條＋字母</small></button>
         <button type="button" class="sty" data-s="rune"><b>符文印章</b><small>魔法陣＋火水風土</small></button>
+        <button type="button" class="sty" data-s="hero"><b>職業英雄</b><small>8 職業＋稀有度外框</small></button>
       </div>
       <select id="printLayout" hidden>
         <option value="6">6 張</option>
@@ -1363,6 +1364,43 @@ function drawCardFooter(ctx,S,id){
     ctx.fillStyle="#3a2410"; ctx.font=`900 22px ${F}`; ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.fillText(dir+" "+L,cx-8,cy+1);
   });
 }
+const HEROES=[
+ {n:"戰士",c:"#d8432f",d:"#4a0f0a",f:(x,a)=>{x.fillStyle=a;x.beginPath();x.arc(0,-1,16,Math.PI,0);x.fill();x.fillRect(-2,-30,4,14);x.fillRect(22,-34,5,62);x.fillRect(15,-8,19,5);}},
+ {n:"法師",c:"#5b6cf0",d:"#12104a",f:(x,a)=>{x.fillStyle=a;x.beginPath();x.moveTo(-19,-8);x.lineTo(19,-8);x.lineTo(4,-44);x.fill();x.fillRect(-24,-10,48,4);x.fillRect(-30,-18,3,60);x.beginPath();x.arc(-28.5,-22,6,0,6.3);x.fill();}},
+ {n:"遊俠",c:"#2fb866",d:"#08331a",f:(x,a)=>{x.strokeStyle=a;x.lineWidth=4;x.beginPath();x.arc(0,-2,18,Math.PI*1.05,Math.PI*1.95);x.stroke();x.beginPath();x.arc(14,8,34,-1.1,1.1);x.stroke();x.lineWidth=1.5;x.beginPath();x.moveTo(26,-20);x.lineTo(26,36);x.stroke();}},
+ {n:"牧師",c:"#f2c53d",d:"#4a3500",f:(x,a)=>{x.strokeStyle="#fff6c2";x.lineWidth=4;x.beginPath();x.ellipse(0,-22,15,5,0,0,6.3);x.stroke();x.fillStyle=a;x.fillRect(24,-14,5,44);x.fillRect(17,-4,19,5);}},
+ {n:"盜賊",c:"#8a4fd0",d:"#240f3e",f:(x,a)=>{x.fillStyle=a;x.beginPath();x.moveTo(-18,-4);x.lineTo(0,-34);x.lineTo(18,-4);x.fill();x.fillRect(-14,-6,28,5);x.beginPath();x.moveTo(24,22);x.lineTo(28,-18);x.lineTo(32,22);x.fill();}},
+ {n:"騎士",c:"#4aa3d8",d:"#0c2a44",f:(x,a)=>{x.fillStyle=a;x.beginPath();x.arc(0,-1,17,0,6.3);x.fill();x.fillStyle="#1b0a3c";x.fillRect(-11,-5,22,4);x.fillStyle=a;x.beginPath();x.moveTo(-36,2);x.lineTo(-14,2);x.lineTo(-14,20);x.lineTo(-25,32);x.lineTo(-36,20);x.fill();}},
+ {n:"煉金師",c:"#e8803a",d:"#47200a",f:(x,a)=>{x.strokeStyle=a;x.lineWidth=3;[-7,7].forEach(o=>{x.beginPath();x.arc(o,-2,5,0,6.3);x.stroke();});x.fillStyle=a;x.beginPath();x.arc(26,20,10,0,6.3);x.fill();x.fillRect(23,2,6,10);}},
+ {n:"吟遊詩人",c:"#e85a9a",d:"#431030",f:(x,a)=>{x.fillStyle=a;x.beginPath();x.ellipse(0,-12,22,5,0,0,6.3);x.fill();x.fillRect(-10,-26,20,15);x.strokeStyle=a;x.lineWidth=3;x.beginPath();x.moveTo(8,-26);x.quadraticCurveTo(24,-44,30,-30);x.stroke();x.beginPath();x.ellipse(-25,24,10,13,-.4,0,6.3);x.fill();x.fillRect(-22,-16,3,36);}}];
+const RARITY=[{n:"傳說",g:["#ff4a4a","#ffd23f","#4de08a","#4fd0e8","#b06aff"]},{n:"史詩",g:["#c8932a","#fff06b","#c8932a"]},{n:"稀有",g:["#8a96ad","#f4f7ff","#8a96ad"]},{n:"普通",g:["#8a5a2a","#e0a468","#8a5a2a"]}];
+const heroOf=id=>HEROES[id%8], rarOf=id=>{ const k=(id*7+3)%10; return RARITY[k===0?0:k<=2?1:k<=5?2:3]; };
+function rarGrad(ctx,S,r){ const g=ctx.createLinearGradient(0,0,S,S); r.g.forEach((c,i)=>g.addColorStop(i/(r.g.length-1),c)); return g; }
+function heroBg(ctx,S,H,id){
+  const h=heroOf(id), r=rarOf(id);
+  let g=ctx.createLinearGradient(0,0,S,S+H); g.addColorStop(0,h.d); g.addColorStop(1,"#0d0620"); ctx.fillStyle=g; ctx.fillRect(0,0,S,S+H);
+  g=ctx.createRadialGradient(S/2,S/2,40,S/2,S/2,S*.75); g.addColorStop(0,h.c+"88"); g.addColorStop(1,"transparent"); ctx.fillStyle=g; ctx.fillRect(0,0,S,S);
+  ctx.strokeStyle=rarGrad(ctx,S,r); ctx.lineWidth=16; ctx.strokeRect(8,8,S-16,S-16);
+  ctx.strokeStyle="#0d0620"; ctx.lineWidth=3; ctx.strokeRect(20,20,S-40,S-40);
+  [[26,26],[S-26,26],[26,S-26],[S-26,S-26]].forEach(([x,y])=>{ ctx.beginPath(); ctx.arc(x,y,13,0,6.3); ctx.fillStyle=rarGrad(ctx,S,r); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle="#0d0620"; ctx.stroke(); });
+  if(r.n==="傳說"||r.n==="史詩"){ ctx.fillStyle=r.n==="傳說"?"#fff":"#ffe9a8"; for(let i=0;i<9;i++){ const a=Math.sin(id*12.9+i*78.2)*43758.5, x=(a-Math.floor(a)), b=Math.sin(id*4.1+i*9.7)*9301.3, y=(b-Math.floor(b)); const px=[56,S-56][i%2]+(x-.5)*30, py=44+y*(S-90); ctx.save(); ctx.translate(px,py); ctx.rotate(.785); ctx.fillRect(-1.5,-7,3,14); ctx.fillRect(-7,-1.5,14,3); ctx.restore(); } }
+  [["A",S/2,58,0],["D",S-58,S/2,Math.PI/2],["C",S/2,S-58,Math.PI],["B",58,S/2,-Math.PI/2]].forEach(([L,x,y,rot])=>{
+    ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.beginPath(); ctx.arc(0,0,34,0,6.3); ctx.fillStyle=h.c; ctx.fill(); ctx.lineWidth=5; ctx.strokeStyle=rarGrad(ctx,S,r); ctx.stroke();
+    ctx.fillStyle="#fff"; ctx.strokeStyle="#0d0620"; ctx.lineWidth=5; ctx.font='900 40px "Noto Sans TC",system-ui,sans-serif'; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.strokeText(L,0,2); ctx.fillText(L,0,2); ctx.restore();
+  });
+}
+function drawHeroFooter(ctx,S,id){
+  const h=heroOf(id), r=rarOf(id), F='"Noto Sans TC",system-ui,sans-serif', nm=nameOf(id)||"", y=S;
+  ctx.fillStyle="rgba(0,0,0,.45)"; ctx.strokeStyle=rarGrad(ctx,S,r); ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(108,y+10,S-136,58,14); ctx.fill(); ctx.stroke();
+  let txt=(nm?nm:(teamMode?"隊伍 ":"座號 ")+id), fs=32; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.font=`900 ${fs}px ${F}`; while(ctx.measureText(txt).width>S-190&&fs>18){ fs-=2; ctx.font=`900 ${fs}px ${F}`; }
+  ctx.fillStyle="#fff"; ctx.fillText(txt,108+(S-136)/2,y+31);
+  ctx.font=`900 15px ${F}`; ctx.fillStyle=h.c; ctx.fillText(`${h.n}　·　${r.n}　·　${teamMode?"隊伍 ":"No."}${id}`,108+(S-136)/2,y+55);
+  ctx.font=`700 13px ${F}`; ctx.fillStyle="rgba(255,255,255,.65)"; ctx.fillText("答案字母轉到最上方再舉起",S/2+50,y+86);
+  ctx.save(); ctx.translate(62,y+54); ctx.beginPath(); ctx.arc(0,0,46,0,6.3); const g=ctx.createLinearGradient(0,-46,0,46); g.addColorStop(0,h.c); g.addColorStop(1,h.d); ctx.fillStyle=g; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle="#12082a"; ctx.beginPath(); ctx.arc(0,-1,14,0,6.3); ctx.fill(); ctx.beginPath(); ctx.ellipse(0,40,29,21,0,0,6.3); ctx.fill(); h.f(ctx,"#fff3c4"); ctx.restore();
+  ctx.lineWidth=7; ctx.strokeStyle=rarGrad(ctx,S,r); ctx.beginPath(); ctx.arc(0,0,46,0,6.3); ctx.stroke(); ctx.restore();
+}
 function runeBg(ctx,S,H){
   const g=ctx.createRadialGradient(S/2,S/2,60,S/2,S/2,S*.8); g.addColorStop(0,"#fff8e4"); g.addColorStop(1,"#e8d3a0");
   ctx.fillStyle=g; ctx.fillRect(0,0,S,S+H); ctx.fillStyle="#f1e3bd"; ctx.fillRect(0,S,S,H);
@@ -1390,7 +1428,7 @@ function drawArucoCard(canvas, id){
   const c=window.cv, S=640, edge=36, footer=100, markerSize=420;
   canvas.width=S;canvas.height=S+footer;
   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-  const rune=cardStyle==="rune"; if(rune) runeBg(ctx,S,footer);
+  const hero=cardStyle==="hero", rune=cardStyle==="rune"||hero; if(hero) heroBg(ctx,S,footer,id); else if(rune) runeBg(ctx,S,footer);
   const bands=[
     {L:"A",color:"#e94560",x:0,y:0,w:S,h:edge,tx:S/2,ty:edge/2,rot:0},
     {L:"D",color:"#f5a623",x:S-edge,y:0,w:edge,h:S,tx:S-edge/2,ty:S/2,rot:Math.PI/2},
@@ -1411,7 +1449,7 @@ function drawArucoCard(canvas, id){
     ctx.drawImage(markerCanvas,markerX,markerY,markerSize,markerSize);
   }finally{markerMat.delete();}
   if(!rune){ctx.strokeStyle="#222";ctx.lineWidth=4;ctx.strokeRect(2,2,S-4,S-4);}
-  drawCardFooter(ctx,S,id);
+  if(hero) drawHeroFooter(ctx,S,id); else drawCardFooter(ctx,S,id);
 }
 
 function genCards(){
