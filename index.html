@@ -641,6 +641,8 @@
   .sty{flex:1;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .sty small{font-size:12px;opacity:.85}
   .sty.on{background:linear-gradient(180deg,#fff06b,#ffb300)!important;color:#4a2200;text-shadow:none}
+  .card-print .hint{display:inline-block;margin-top:8px;padding:3px 14px;border-radius:99px;background:linear-gradient(180deg,#fff06b,#ffb300);color:#3a1a00;border:3px solid var(--k);box-shadow:0 3px 0 var(--k2);font-size:13px;font-weight:900;letter-spacing:.06em}
+  @media print{.card-print .hint{display:none!important}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1439,7 +1441,7 @@ function genCards(){
     div.appendChild(canvas);
     const hint = document.createElement("div");
     hint.className = "hint";
-    hint.textContent = "ArUco ID = " + i + (nameOf(i)?" · "+nameOf(i):"") + " · 每頁 " + layout + " 張";
+    hint.textContent = "No." + i + (nameOf(i) ? "　" + nameOf(i) : "");
     div.appendChild(hint);
     grid.appendChild(div);
   }
